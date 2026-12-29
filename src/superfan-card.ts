@@ -463,10 +463,12 @@ export class SuperfanCard extends LitElement {
           <div class="vertical-selector">
             ${(() => {
               const steps = this._getSpeedSteps(speedCount);
+              const activeIdx = isOn && !presetMode && percentage > 0
+                ? this._findNearestStepIndex(steps, percentage)
+                : -1;
               return [...steps].reverse().map((step, revIdx) => {
                 const idx = steps.length - 1 - revIdx;
-                const prevPct = idx > 0 ? steps[idx - 1].pct : 0;
-                const isActive = isOn && !presetMode && percentage > prevPct && (idx === steps.length - 1 || percentage <= step.pct);
+                const isActive = idx === activeIdx;
                 const icon = speedCount === 3
                   ? (idx === 0 ? 'mdi:fan-speed-1' : (idx === 1 ? 'mdi:fan-speed-2' : 'mdi:fan-speed-3'))
                   : 'mdi:fan';
@@ -633,10 +635,10 @@ export class SuperfanCard extends LitElement {
     }
     if (speedCount === 6) {
       return [
-        { label: '1', pct: 17 },
+        { label: '1', pct: 16 },
         { label: '2', pct: 33 },
         { label: '3', pct: 50 },
-        { label: '4', pct: 67 },
+        { label: '4', pct: 66 },
         { label: '5', pct: 83 },
         { label: '6', pct: 100 },
       ];
@@ -678,14 +680,9 @@ export class SuperfanCard extends LitElement {
     // Calculate discrete speed steps based on fan model speed count
     const speedSteps = this._getSpeedSteps(speedCount);
 
-    let currentStepIndex = -1;
-    if (isOn && speedSteps.length > 0 && percentage > 0) {
-      currentStepIndex = speedSteps.reduce((bestIdx, step, idx) => {
-        const bestDiff = Math.abs(speedSteps[bestIdx].pct - percentage);
-        const currDiff = Math.abs(step.pct - percentage);
-        return currDiff < bestDiff ? idx : bestIdx;
-      }, 0);
-    }
+    const currentStepIndex = isOn && percentage > 0
+      ? this._findNearestStepIndex(speedSteps, percentage)
+      : -1;
 
     // Active speed label
     const activeSpeedLabel = currentStepIndex >= 0 ? speedSteps[currentStepIndex].label : `${percentage}%`;
@@ -953,23 +950,31 @@ export class SuperfanCard extends LitElement {
           : ''}
 
         <!-- Footer Telemetry Status Row -->
-        <div class="footer-telemetry-row">
-          <div class="connection-status-pill">
-            <div class="status-dot ${isBlasterOnline ? 'online' : ''}"></div>
-            <span>IR Blaster</span>
-          </div>
-          ${lastControlledText
-            ? html`
-                <div class="connection-status-pill">
-                  <ha-icon
-                    icon="${this._sourceIcon(lastControlledText)}"
-                    style="--mdc-icon-size: 14px;"
-                  ></ha-icon>
-                  <span>Last controlled by: ${lastControlledText}</span>
-                </div>
-              `
-            : ''}
-        </div>
+        ${irBlaster || lastControlledText
+          ? html`
+              <div class="footer-telemetry-row">
+                ${irBlaster
+                  ? html`
+                      <div class="connection-status-pill">
+                        <div class="status-dot ${isBlasterOnline ? 'online' : ''}"></div>
+                        <span>IR Blaster</span>
+                      </div>
+                    `
+                  : ''}
+                ${lastControlledText
+                  ? html`
+                      <div class="connection-status-pill">
+                        <ha-icon
+                          icon="${this._sourceIcon(lastControlledText)}"
+                          style="--mdc-icon-size: 14px;"
+                        ></ha-icon>
+                        <span>Last controlled by: ${lastControlledText}</span>
+                      </div>
+                    `
+                  : ''}
+              </div>
+            `
+          : ''}
       </ha-card>
     `;
   }
@@ -1052,7 +1057,7 @@ export class SuperfanCard extends LitElement {
               if (!isOnline) {
                 this._showToast('Device is offline');
               } else if (!isOn) {
-                this._setSpeed(percentage > 0 ? percentage : (speedCount === 3 ? 33 : (speedCount === 6 ? 17 : 20)));
+                this._setSpeed(percentage > 0 ? percentage : (speedCount === 3 ? 33 : (speedCount === 6 ? 16 : 20)));
               } else if (percentage >= 100) {
                 this._showToast('Maximum speed reached');
               } else {
@@ -1065,6 +1070,15 @@ export class SuperfanCard extends LitElement {
         </div>
       </ha-card>
     `;
+  }
+
+  private _findNearestStepIndex(steps: { pct: number }[], percentage: number): number {
+    if (steps.length === 0) return -1;
+    return steps.reduce((bestIdx, step, idx) => {
+      const bestDiff = Math.abs(steps[bestIdx].pct - percentage);
+      const currDiff = Math.abs(step.pct - percentage);
+      return currDiff < bestDiff ? idx : bestIdx;
+    }, 0);
   }
 
   private _cycleSpeed(currentPct: number, speedCount: number, direction: number): void {
@@ -1088,7 +1102,7 @@ export class SuperfanCard extends LitElement {
       this._setSpeed(speeds[nextStep]);
       return;
     } else if (speedCount === 6) {
-      const speeds = [0, 17, 33, 50, 67, 83, 100];
+      const speeds = [0, 16, 33, 50, 66, 83, 100];
       let currentStep = speeds.findIndex((s) => Math.abs(s - currentPct) <= 2);
       if (currentStep === -1) currentStep = 0;
       let nextStep = currentStep + direction;
