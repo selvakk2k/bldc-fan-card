@@ -461,90 +461,31 @@ export class SuperfanCard extends LitElement {
         <div class="body-container">
           <!-- Left Column: Speed Selector -->
           <div class="vertical-selector">
-            ${speedCount === 5 ? html`
-              <button
-                class="speed-btn ${isOn && percentage > 80 && !presetMode ? 'active' : ''} ${!isOnline ? 'disabled' : ''}"
-                title="${!isOnline ? 'Device is offline' : 'Speed 5 (100%)'}"
-                @click=${() => { if (!isOnline) { this._showToast("Device is offline"); } else { this._setSpeed(100); } }}
-              >
-                <ha-icon icon="mdi:fan"></ha-icon>
-                <span>5</span>
-              </button>
-              <button
-                class="speed-btn ${isOn && percentage > 60 && percentage <= 80 && !presetMode ? 'active' : ''} ${!isOnline ? 'disabled' : ''}"
-                title="${!isOnline ? 'Device is offline' : 'Speed 4 (80%)'}"
-                @click=${() => { if (!isOnline) { this._showToast("Device is offline"); } else { this._setSpeed(80); } }}
-              >
-                <ha-icon icon="mdi:fan"></ha-icon>
-                <span>4</span>
-              </button>
-              <button
-                class="speed-btn ${isOn && percentage > 40 && percentage <= 60 && !presetMode ? 'active' : ''} ${!isOnline ? 'disabled' : ''}"
-                title="${!isOnline ? 'Device is offline' : 'Speed 3 (60%)'}"
-                @click=${() => { if (!isOnline) { this._showToast("Device is offline"); } else { this._setSpeed(60); } }}
-              >
-                <ha-icon icon="mdi:fan"></ha-icon>
-                <span>3</span>
-              </button>
-              <button
-                class="speed-btn ${isOn && percentage > 20 && percentage <= 40 && !presetMode ? 'active' : ''} ${!isOnline ? 'disabled' : ''}"
-                title="${!isOnline ? 'Device is offline' : 'Speed 2 (40%)'}"
-                @click=${() => { if (!isOnline) { this._showToast("Device is offline"); } else { this._setSpeed(40); } }}
-              >
-                <ha-icon icon="mdi:fan"></ha-icon>
-                <span>2</span>
-              </button>
-              <button
-                class="speed-btn ${isOn && percentage > 0 && percentage <= 20 && !presetMode ? 'active' : ''} ${!isOnline ? 'disabled' : ''}"
-                title="${!isOnline ? 'Device is offline' : 'Speed 1 (20%)'}"
-                @click=${() => { if (!isOnline) { this._showToast("Device is offline"); } else { this._setSpeed(20); } }}
-              >
-                <ha-icon icon="mdi:fan"></ha-icon>
-                <span>1</span>
-              </button>
-            ` : speedCount === 3 ? html`
-              <button
-                class="speed-btn ${isOn && percentage > 66 && !presetMode ? 'active' : ''} ${!isOnline ? 'disabled' : ''}"
-                title="${!isOnline ? 'Device is offline' : 'High Speed (100%)'}"
-                @click=${() => { if (!isOnline) { this._showToast("Device is offline"); } else { this._setSpeed(100); } }}
-              >
-                <ha-icon icon="mdi:fan-speed-3"></ha-icon>
-                <span>High</span>
-              </button>
-              <button
-                class="speed-btn ${isOn && percentage > 33 && percentage <= 66 && !presetMode ? 'active' : ''} ${!isOnline ? 'disabled' : ''}"
-                title="${!isOnline ? 'Device is offline' : 'Medium Speed (66%)'}"
-                @click=${() => { if (!isOnline) { this._showToast("Device is offline"); } else { this._setSpeed(66); } }}
-              >
-                <ha-icon icon="mdi:fan-speed-2"></ha-icon>
-                <span>Medium</span>
-              </button>
-              <button
-                class="speed-btn ${isOn && percentage > 0 && percentage <= 33 && !presetMode ? 'active' : ''} ${!isOnline ? 'disabled' : ''}"
-                title="${!isOnline ? 'Device is offline' : 'Low Speed (33%)'}"
-                @click=${() => { if (!isOnline) { this._showToast("Device is offline"); } else { this._setSpeed(33); } }}
-              >
-                <ha-icon icon="mdi:fan-speed-1"></ha-icon>
-                <span>Low</span>
-              </button>
-            ` : html`
-              <button
-                class="speed-btn ${isOn && percentage > 50 && !presetMode ? 'active' : ''} ${!isOnline ? 'disabled' : ''}"
-                title="${!isOnline ? 'Device is offline' : 'High Speed'}"
-                @click=${() => { if (!isOnline) { this._showToast("Device is offline"); } else { this._setSpeed(100); } }}
-              >
-                <ha-icon icon="mdi:fan-speed-3"></ha-icon>
-                <span>High</span>
-              </button>
-              <button
-                class="speed-btn ${isOn && percentage > 0 && percentage <= 50 && !presetMode ? 'active' : ''} ${!isOnline ? 'disabled' : ''}"
-                title="${!isOnline ? 'Device is offline' : 'Low Speed'}"
-                @click=${() => { if (!isOnline) { this._showToast("Device is offline"); } else { this._setSpeed(50); } }}
-              >
-                <ha-icon icon="mdi:fan-speed-1"></ha-icon>
-                <span>Low</span>
-              </button>
-            `}
+            ${(() => {
+              const steps = this._getSpeedSteps(speedCount);
+              return [...steps].reverse().map((step, revIdx) => {
+                const idx = steps.length - 1 - revIdx;
+                const prevPct = idx > 0 ? steps[idx - 1].pct : 0;
+                const isActive = isOn && !presetMode && percentage > prevPct && (idx === steps.length - 1 || percentage <= step.pct);
+                const icon = speedCount === 3
+                  ? (idx === 0 ? 'mdi:fan-speed-1' : (idx === 1 ? 'mdi:fan-speed-2' : 'mdi:fan-speed-3'))
+                  : 'mdi:fan';
+                const label = speedCount === 3 && step.label === 'Med' ? 'Medium' : step.label;
+                const title = speedCount === 3
+                  ? `${label} Speed (${step.pct}%)`
+                  : `Speed ${step.label} (${step.pct}%)`;
+                return html`
+                  <button
+                    class="speed-btn ${isActive ? 'active' : ''} ${!isOnline ? 'disabled' : ''}"
+                    title="${!isOnline ? 'Device is offline' : title}"
+                    @click=${() => { if (!isOnline) { this._showToast("Device is offline"); } else { this._setSpeed(step.pct); } }}
+                  >
+                    <ha-icon icon="${icon}"></ha-icon>
+                    <span>${label}</span>
+                  </button>
+                `;
+              });
+            })()}
           </div>
 
           <!-- Right Column: Presets -->
@@ -653,20 +594,69 @@ export class SuperfanCard extends LitElement {
         </div>
 
         <!-- Telemetry & Connection Footer -->
-        <div class="footer-telemetry-row">
-          <div class="connection-status-pill">
-            <div class="status-dot ${isBlasterOnline ? 'online' : ''}"></div>
-            <span>IR Blaster</span>
+        ${irBlaster || lastControlledText ? html`
+          <div class="footer-telemetry-row">
+            ${irBlaster ? html`
+              <div class="connection-status-pill">
+                <div class="status-dot ${isBlasterOnline ? 'online' : ''}"></div>
+                <span>IR Blaster</span>
+              </div>
+            ` : ''}
+            ${lastControlledText ? html`
+              <div class="connection-status-pill">
+                <ha-icon icon="${lastControlledText === 'IR Remote' ? 'mdi:remote' : (lastControlledText === 'Mains Switch' ? 'mdi:toggle-switch' : 'mdi:remote-desktop')}" style="--mdc-icon-size: 14px;"></ha-icon>
+                <span>Last controlled by: ${lastControlledText}</span>
+              </div>
+            ` : ''}
           </div>
-          ${lastControlledText ? html`
-            <div class="connection-status-pill">
-              <ha-icon icon="${lastControlledText === 'IR Remote' ? 'mdi:remote' : (lastControlledText === 'Mains Switch' ? 'mdi:toggle-switch' : 'mdi:remote-desktop')}" style="--mdc-icon-size: 14px;"></ha-icon>
-              <span>Last controlled by: ${lastControlledText}</span>
-            </div>
-          ` : ''}
-        </div>
+        ` : ''}
       </ha-card>
     `;
+  }
+
+  private _getSpeedSteps(speedCount: number): { label: string; pct: number }[] {
+    if (speedCount === 3) {
+      return [
+        { label: 'Low', pct: 33 },
+        { label: 'Med', pct: 66 },
+        { label: 'High', pct: 100 },
+      ];
+    }
+    if (speedCount === 5) {
+      return [
+        { label: '1', pct: 20 },
+        { label: '2', pct: 40 },
+        { label: '3', pct: 60 },
+        { label: '4', pct: 80 },
+        { label: '5', pct: 100 },
+      ];
+    }
+    if (speedCount === 6) {
+      return [
+        { label: '1', pct: 17 },
+        { label: '2', pct: 33 },
+        { label: '3', pct: 50 },
+        { label: '4', pct: 67 },
+        { label: '5', pct: 83 },
+        { label: '6', pct: 100 },
+      ];
+    }
+    if (speedCount > 10) {
+      return [
+        { label: '20%', pct: 20 },
+        { label: '40%', pct: 40 },
+        { label: '60%', pct: 60 },
+        { label: '80%', pct: 80 },
+        { label: '100%', pct: 100 },
+      ];
+    }
+    const count = speedCount > 0 ? speedCount : 3;
+    const step = 100 / count;
+    const steps: { label: string; pct: number }[] = [];
+    for (let i = 1; i <= count; i++) {
+      steps.push({ label: `${i}`, pct: Math.floor(i * step) });
+    }
+    return steps;
   }
 
   private _renderGoogleHomeFull(
@@ -686,45 +676,16 @@ export class SuperfanCard extends LitElement {
     const displayValue = isOn ? (presetMode ? this._formatPresetName(presetMode) : `${percentage}%`) : (isOnline ? 'Off' : 'Offline');
 
     // Calculate discrete speed steps based on fan model speed count
-    let speedSteps: { label: string; pct: number }[] = [];
-    if (speedCount === 3) {
-      speedSteps = [
-        { label: 'Low', pct: 33 },
-        { label: 'Med', pct: 66 },
-        { label: 'High', pct: 100 },
-      ];
-    } else if (speedCount === 5) {
-      speedSteps = [
-        { label: '1', pct: 20 },
-        { label: '2', pct: 40 },
-        { label: '3', pct: 60 },
-        { label: '4', pct: 80 },
-        { label: '5', pct: 100 },
-      ];
-    } else if (speedCount === 6) {
-      speedSteps = [
-        { label: '1', pct: 17 },
-        { label: '2', pct: 33 },
-        { label: '3', pct: 50 },
-        { label: '4', pct: 67 },
-        { label: '5', pct: 83 },
-        { label: '6', pct: 100 },
-      ];
-    } else {
-      const count = speedCount > 0 ? speedCount : 3;
-      const step = 100 / count;
-      for (let i = 1; i <= count; i++) {
-        speedSteps.push({ label: `${i}`, pct: Math.round(i * step) });
-      }
-    }
+    const speedSteps = this._getSpeedSteps(speedCount);
 
-    const currentStepIndex = !isOn
-      ? -1
-      : speedSteps.findIndex(
-          (s, idx) =>
-            Math.abs(s.pct - percentage) <= 10 ||
-            (idx === speedSteps.length - 1 && percentage >= s.pct - 10)
-        );
+    let currentStepIndex = -1;
+    if (isOn && speedSteps.length > 0 && percentage > 0) {
+      currentStepIndex = speedSteps.reduce((bestIdx, step, idx) => {
+        const bestDiff = Math.abs(speedSteps[bestIdx].pct - percentage);
+        const currDiff = Math.abs(step.pct - percentage);
+        return currDiff < bestDiff ? idx : bestIdx;
+      }, 0);
+    }
 
     // Active speed label
     const activeSpeedLabel = currentStepIndex >= 0 ? speedSteps[currentStepIndex].label : `${percentage}%`;

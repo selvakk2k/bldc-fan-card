@@ -1,42 +1,42 @@
-function e(e,t,i,s){var o,n=arguments.length,r=n<3?t:null===s?s=Object.getOwnPropertyDescriptor(t,i):s;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)r=Reflect.decorate(e,t,i,s);else for(var a=e.length-1;a>=0;a--)(o=e[a])&&(r=(n<3?o(r):n>3?o(t,i,r):o(t,i))||r);return n>3&&r&&Object.defineProperty(t,i,r),r}"function"==typeof SuppressedError&&SuppressedError;
+function t(t,e,s,i){var o,r=arguments.length,n=r<3?e:null===i?i=Object.getOwnPropertyDescriptor(e,s):i;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)n=Reflect.decorate(t,e,s,i);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(n=(r<3?o(n):r>3?o(e,s,n):o(e,s))||n);return r>3&&n&&Object.defineProperty(e,s,n),n}"function"==typeof SuppressedError&&SuppressedError;
 /**
  * @license
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const t=globalThis,i=t.ShadowRoot&&(void 0===t.ShadyCSS||t.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,s=Symbol(),o=new WeakMap;let n=class{constructor(e,t,i){if(this._$cssResult$=!0,i!==s)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o;const t=this.t;if(i&&void 0===e){const i=void 0!==t&&1===t.length;i&&(e=o.get(t)),void 0===e&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),i&&o.set(t,e))}return e}toString(){return this.cssText}};const r=i?e=>e:e=>e instanceof CSSStyleSheet?(e=>{let t="";for(const i of e.cssRules)t+=i.cssText;return(e=>new n("string"==typeof e?e:e+"",void 0,s))(t)})(e):e,{is:a,defineProperty:c,getOwnPropertyDescriptor:l,getOwnPropertyNames:d,getOwnPropertySymbols:h,getPrototypeOf:p}=Object,u=globalThis,f=u.trustedTypes,g=f?f.emptyScript:"",m=u.reactiveElementPolyfillSupport,b=(e,t)=>e,v={toAttribute(e,t){switch(t){case Boolean:e=e?g:null;break;case Object:case Array:e=null==e?e:JSON.stringify(e)}return e},fromAttribute(e,t){let i=e;switch(t){case Boolean:i=null!==e;break;case Number:i=null===e?null:Number(e);break;case Object:case Array:try{i=JSON.parse(e)}catch(e){i=null}}return i}},_=(e,t)=>!a(e,t),$={attribute:!0,type:String,converter:v,reflect:!1,useDefault:!1,hasChanged:_};
+const e=globalThis,s=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,i=Symbol(),o=new WeakMap;let r=class{constructor(t,e,s){if(this._$cssResult$=!0,s!==i)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e}get styleSheet(){let t=this.o;const e=this.t;if(s&&void 0===t){const s=void 0!==e&&1===e.length;s&&(t=o.get(e)),void 0===t&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),s&&o.set(e,t))}return t}toString(){return this.cssText}};const n=s?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const s of t.cssRules)e+=s.cssText;return(t=>new r("string"==typeof t?t:t+"",void 0,i))(e)})(t):t,{is:a,defineProperty:c,getOwnPropertyDescriptor:l,getOwnPropertyNames:d,getOwnPropertySymbols:h,getPrototypeOf:p}=Object,u=globalThis,f=u.trustedTypes,g=f?f.emptyScript:"",m=u.reactiveElementPolyfillSupport,b=(t,e)=>t,v={toAttribute(t,e){switch(e){case Boolean:t=t?g:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t)}return t},fromAttribute(t,e){let s=t;switch(e){case Boolean:s=null!==t;break;case Number:s=null===t?null:Number(t);break;case Object:case Array:try{s=JSON.parse(t)}catch(t){s=null}}return s}},_=(t,e)=>!a(t,e),x={attribute:!0,type:String,converter:v,reflect:!1,useDefault:!1,hasChanged:_};
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */Symbol.metadata??=Symbol("metadata"),u.litPropertyMetadata??=new WeakMap;let x=class extends HTMLElement{static addInitializer(e){this._$Ei(),(this.l??=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=$){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){const i=Symbol(),s=this.getPropertyDescriptor(e,i,t);void 0!==s&&c(this.prototype,e,s)}}static getPropertyDescriptor(e,t,i){const{get:s,set:o}=l(this.prototype,e)??{get(){return this[t]},set(e){this[t]=e}};return{get:s,set(t){const n=s?.call(this);o?.call(this,t),this.requestUpdate(e,n,i)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){return this.elementProperties.get(e)??$}static _$Ei(){if(this.hasOwnProperty(b("elementProperties")))return;const e=p(this);e.finalize(),void 0!==e.l&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty(b("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(b("properties"))){const e=this.properties,t=[...d(e),...h(e)];for(const i of t)this.createProperty(i,e[i])}const e=this[Symbol.metadata];if(null!==e){const t=litPropertyMetadata.get(e);if(void 0!==t)for(const[e,i]of t)this.elementProperties.set(e,i)}this._$Eh=new Map;for(const[e,t]of this.elementProperties){const i=this._$Eu(e,t);void 0!==i&&this._$Eh.set(i,e)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){const t=[];if(Array.isArray(e)){const i=new Set(e.flat(1/0).reverse());for(const e of i)t.unshift(r(e))}else void 0!==e&&t.push(r(e));return t}static _$Eu(e,t){const i=t.attribute;return!1===i?void 0:"string"==typeof i?i:"string"==typeof e?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(e=>e(this))}addController(e){(this._$EO??=new Set).add(e),void 0!==this.renderRoot&&this.isConnected&&e.hostConnected?.()}removeController(e){this._$EO?.delete(e)}_$E_(){const e=new Map,t=this.constructor.elementProperties;for(const i of t.keys())this.hasOwnProperty(i)&&(e.set(i,this[i]),delete this[i]);e.size>0&&(this._$Ep=e)}createRenderRoot(){const e=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return((e,s)=>{if(i)e.adoptedStyleSheets=s.map(e=>e instanceof CSSStyleSheet?e:e.styleSheet);else for(const i of s){const s=document.createElement("style"),o=t.litNonce;void 0!==o&&s.setAttribute("nonce",o),s.textContent=i.cssText,e.appendChild(s)}})(e,this.constructor.elementStyles),e}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(e=>e.hostConnected?.())}enableUpdating(e){}disconnectedCallback(){this._$EO?.forEach(e=>e.hostDisconnected?.())}attributeChangedCallback(e,t,i){this._$AK(e,i)}_$ET(e,t){const i=this.constructor.elementProperties.get(e),s=this.constructor._$Eu(e,i);if(void 0!==s&&!0===i.reflect){const o=(void 0!==i.converter?.toAttribute?i.converter:v).toAttribute(t,i.type);this._$Em=e,null==o?this.removeAttribute(s):this.setAttribute(s,o),this._$Em=null}}_$AK(e,t){const i=this.constructor,s=i._$Eh.get(e);if(void 0!==s&&this._$Em!==s){const e=i.getPropertyOptions(s),o="function"==typeof e.converter?{fromAttribute:e.converter}:void 0!==e.converter?.fromAttribute?e.converter:v;this._$Em=s;const n=o.fromAttribute(t,e.type);this[s]=n??this._$Ej?.get(s)??n,this._$Em=null}}requestUpdate(e,t,i,s=!1,o){if(void 0!==e){const n=this.constructor;if(!1===s&&(o=this[e]),i??=n.getPropertyOptions(e),!((i.hasChanged??_)(o,t)||i.useDefault&&i.reflect&&o===this._$Ej?.get(e)&&!this.hasAttribute(n._$Eu(e,i))))return;this.C(e,t,i)}!1===this.isUpdatePending&&(this._$ES=this._$EP())}C(e,t,{useDefault:i,reflect:s,wrapped:o},n){i&&!(this._$Ej??=new Map).has(e)&&(this._$Ej.set(e,n??t??this[e]),!0!==o||void 0!==n)||(this._$AL.has(e)||(this.hasUpdated||i||(t=void 0),this._$AL.set(e,t)),!0===s&&this._$Em!==e&&(this._$Eq??=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(e){Promise.reject(e)}const e=this.scheduleUpdate();return null!=e&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[e,t]of this._$Ep)this[e]=t;this._$Ep=void 0}const e=this.constructor.elementProperties;if(e.size>0)for(const[t,i]of e){const{wrapped:e}=i,s=this[t];!0!==e||this._$AL.has(t)||void 0===s||this.C(t,void 0,i,s)}}let e=!1;const t=this._$AL;try{e=this.shouldUpdate(t),e?(this.willUpdate(t),this._$EO?.forEach(e=>e.hostUpdate?.()),this.update(t)):this._$EM()}catch(t){throw e=!1,this._$EM(),t}e&&this._$AE(t)}willUpdate(e){}_$AE(e){this._$EO?.forEach(e=>e.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&=this._$Eq.forEach(e=>this._$ET(e,this[e])),this._$EM()}updated(e){}firstUpdated(e){}};x.elementStyles=[],x.shadowRootOptions={mode:"open"},x[b("elementProperties")]=new Map,x[b("finalized")]=new Map,m?.({ReactiveElement:x}),(u.reactiveElementVersions??=[]).push("2.1.2");
-/**
- * @license
- * Copyright 2017 Google LLC
- * SPDX-License-Identifier: BSD-3-Clause
- */
-const y=globalThis,w=e=>e,A=y.trustedTypes,S=A?A.createPolicy("lit-html",{createHTML:e=>e}):void 0,k="$lit$",C=`lit$${Math.random().toFixed(9).slice(2)}$`,P="?"+C,T=`<${P}>`,E=document,D=()=>E.createComment(""),L=e=>null===e||"object"!=typeof e&&"function"!=typeof e,z=Array.isArray,M="[ \t\n\f\r]",O=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,H=/-->/g,j=/>/g,U=RegExp(`>|${M}(?:([^\\s"'>=/]+)(${M}*=${M}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),N=/'/g,R=/"/g,I=/^(?:script|style|textarea|title)$/i,B=(e=>(t,...i)=>({_$litType$:e,strings:t,values:i}))(1),F=Symbol.for("lit-noChange"),W=Symbol.for("lit-nothing"),q=new WeakMap,G=E.createTreeWalker(E,129);function V(e,t){if(!z(e)||!e.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==S?S.createHTML(t):t}const J=(e,t)=>{const i=e.length-1,s=[];let o,n=2===t?"<svg>":3===t?"<math>":"",r=O;for(let t=0;t<i;t++){const i=e[t];let a,c,l=-1,d=0;for(;d<i.length&&(r.lastIndex=d,c=r.exec(i),null!==c);)d=r.lastIndex,r===O?"!--"===c[1]?r=H:void 0!==c[1]?r=j:void 0!==c[2]?(I.test(c[2])&&(o=RegExp("</"+c[2],"g")),r=U):void 0!==c[3]&&(r=U):r===U?">"===c[0]?(r=o??O,l=-1):void 0===c[1]?l=-2:(l=r.lastIndex-c[2].length,a=c[1],r=void 0===c[3]?U:'"'===c[3]?R:N):r===R||r===N?r=U:r===H||r===j?r=O:(r=U,o=void 0);const h=r===U&&e[t+1].startsWith("/>")?" ":"";n+=r===O?i+T:l>=0?(s.push(a),i.slice(0,l)+k+i.slice(l)+C+h):i+C+(-2===l?t:h)}return[V(e,n+(e[i]||"<?>")+(2===t?"</svg>":3===t?"</math>":"")),s]};class K{constructor({strings:e,_$litType$:t},i){let s;this.parts=[];let o=0,n=0;const r=e.length-1,a=this.parts,[c,l]=J(e,t);if(this.el=K.createElement(c,i),G.currentNode=this.el.content,2===t||3===t){const e=this.el.content.firstChild;e.replaceWith(...e.childNodes)}for(;null!==(s=G.nextNode())&&a.length<r;){if(1===s.nodeType){if(s.hasAttributes())for(const e of s.getAttributeNames())if(e.endsWith(k)){const t=l[n++],i=s.getAttribute(e).split(C),r=/([.?@])?(.*)/.exec(t);a.push({type:1,index:o,name:r[2],strings:i,ctor:"."===r[1]?ee:"?"===r[1]?te:"@"===r[1]?ie:X}),s.removeAttribute(e)}else e.startsWith(C)&&(a.push({type:6,index:o}),s.removeAttribute(e));if(I.test(s.tagName)){const e=s.textContent.split(C),t=e.length-1;if(t>0){s.textContent=A?A.emptyScript:"";for(let i=0;i<t;i++)s.append(e[i],D()),G.nextNode(),a.push({type:2,index:++o});s.append(e[t],D())}}}else if(8===s.nodeType)if(s.data===P)a.push({type:2,index:o});else{let e=-1;for(;-1!==(e=s.data.indexOf(C,e+1));)a.push({type:7,index:o}),e+=C.length-1}o++}}static createElement(e,t){const i=E.createElement("template");return i.innerHTML=e,i}}function Y(e,t,i=e,s){if(t===F)return t;let o=void 0!==s?i._$Co?.[s]:i._$Cl;const n=L(t)?void 0:t._$litDirective$;return o?.constructor!==n&&(o?._$AO?.(!1),void 0===n?o=void 0:(o=new n(e),o._$AT(e,i,s)),void 0!==s?(i._$Co??=[])[s]=o:i._$Cl=o),void 0!==o&&(t=Y(e,o._$AS(e,t.values),o,s)),t}class Z{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){const{el:{content:t},parts:i}=this._$AD,s=(e?.creationScope??E).importNode(t,!0);G.currentNode=s;let o=G.nextNode(),n=0,r=0,a=i[0];for(;void 0!==a;){if(n===a.index){let t;2===a.type?t=new Q(o,o.nextSibling,this,e):1===a.type?t=new a.ctor(o,a.name,a.strings,this,e):6===a.type&&(t=new se(o,this,e)),this._$AV.push(t),a=i[++r]}n!==a?.index&&(o=G.nextNode(),n++)}return G.currentNode=E,s}p(e){let t=0;for(const i of this._$AV)void 0!==i&&(void 0!==i.strings?(i._$AI(e,i,t),t+=i.strings.length-2):i._$AI(e[t])),t++}}class Q{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,i,s){this.type=2,this._$AH=W,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=i,this.options=s,this._$Cv=s?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode;const t=this._$AM;return void 0!==t&&11===e?.nodeType&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=Y(this,e,t),L(e)?e===W||null==e||""===e?(this._$AH!==W&&this._$AR(),this._$AH=W):e!==this._$AH&&e!==F&&this._(e):void 0!==e._$litType$?this.$(e):void 0!==e.nodeType?this.T(e):(e=>z(e)||"function"==typeof e?.[Symbol.iterator])(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==W&&L(this._$AH)?this._$AA.nextSibling.data=e:this.T(E.createTextNode(e)),this._$AH=e}$(e){const{values:t,_$litType$:i}=e,s="number"==typeof i?this._$AC(e):(void 0===i.el&&(i.el=K.createElement(V(i.h,i.h[0]),this.options)),i);if(this._$AH?._$AD===s)this._$AH.p(t);else{const e=new Z(s,this),i=e.u(this.options);e.p(t),this.T(i),this._$AH=e}}_$AC(e){let t=q.get(e.strings);return void 0===t&&q.set(e.strings,t=new K(e)),t}k(e){z(this._$AH)||(this._$AH=[],this._$AR());const t=this._$AH;let i,s=0;for(const o of e)s===t.length?t.push(i=new Q(this.O(D()),this.O(D()),this,this.options)):i=t[s],i._$AI(o),s++;s<t.length&&(this._$AR(i&&i._$AB.nextSibling,s),t.length=s)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){const t=w(e).nextSibling;w(e).remove(),e=t}}setConnected(e){void 0===this._$AM&&(this._$Cv=e,this._$AP?.(e))}}class X{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,i,s,o){this.type=1,this._$AH=W,this._$AN=void 0,this.element=e,this.name=t,this._$AM=s,this.options=o,i.length>2||""!==i[0]||""!==i[1]?(this._$AH=Array(i.length-1).fill(new String),this.strings=i):this._$AH=W}_$AI(e,t=this,i,s){const o=this.strings;let n=!1;if(void 0===o)e=Y(this,e,t,0),n=!L(e)||e!==this._$AH&&e!==F,n&&(this._$AH=e);else{const s=e;let r,a;for(e=o[0],r=0;r<o.length-1;r++)a=Y(this,s[i+r],t,r),a===F&&(a=this._$AH[r]),n||=!L(a)||a!==this._$AH[r],a===W?e=W:e!==W&&(e+=(a??"")+o[r+1]),this._$AH[r]=a}n&&!s&&this.j(e)}j(e){e===W?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??"")}}class ee extends X{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===W?void 0:e}}class te extends X{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==W)}}class ie extends X{constructor(e,t,i,s,o){super(e,t,i,s,o),this.type=5}_$AI(e,t=this){if((e=Y(this,e,t,0)??W)===F)return;const i=this._$AH,s=e===W&&i!==W||e.capture!==i.capture||e.once!==i.once||e.passive!==i.passive,o=e!==W&&(i===W||s);s&&this.element.removeEventListener(this.name,this,i),o&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}}class se{constructor(e,t,i){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=i}get _$AU(){return this._$AM._$AU}_$AI(e){Y(this,e)}}const oe=y.litHtmlPolyfillSupport;oe?.(K,Q),(y.litHtmlVersions??=[]).push("3.3.3");const ne=globalThis;
-/**
- * @license
- * Copyright 2017 Google LLC
- * SPDX-License-Identifier: BSD-3-Clause
- */class re extends x{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){const e=super.createRenderRoot();return this.renderOptions.renderBefore??=e.firstChild,e}update(e){const t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=((e,t,i)=>{const s=i?.renderBefore??t;let o=s._$litPart$;if(void 0===o){const e=i?.renderBefore??null;s._$litPart$=o=new Q(t.insertBefore(D(),e),e,void 0,i??{})}return o._$AI(e),o})(t,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return F}}re._$litElement$=!0,re.finalized=!0,ne.litElementHydrateSupport?.({LitElement:re});const ae=ne.litElementPolyfillSupport;ae?.({LitElement:re}),(ne.litElementVersions??=[]).push("4.2.2");
+ */Symbol.metadata??=Symbol("metadata"),u.litPropertyMetadata??=new WeakMap;let $=class extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,e=x){if(e.state&&(e.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(t)&&((e=Object.create(e)).wrapped=!0),this.elementProperties.set(t,e),!e.noAccessor){const s=Symbol(),i=this.getPropertyDescriptor(t,s,e);void 0!==i&&c(this.prototype,t,i)}}static getPropertyDescriptor(t,e,s){const{get:i,set:o}=l(this.prototype,t)??{get(){return this[e]},set(t){this[e]=t}};return{get:i,set(e){const r=i?.call(this);o?.call(this,e),this.requestUpdate(t,r,s)},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)??x}static _$Ei(){if(this.hasOwnProperty(b("elementProperties")))return;const t=p(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties)}static finalize(){if(this.hasOwnProperty(b("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(b("properties"))){const t=this.properties,e=[...d(t),...h(t)];for(const s of e)this.createProperty(s,t[s])}const t=this[Symbol.metadata];if(null!==t){const e=litPropertyMetadata.get(t);if(void 0!==e)for(const[t,s]of e)this.elementProperties.set(t,s)}this._$Eh=new Map;for(const[t,e]of this.elementProperties){const s=this._$Eu(t,e);void 0!==s&&this._$Eh.set(s,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(t){const e=[];if(Array.isArray(t)){const s=new Set(t.flat(1/0).reverse());for(const t of s)e.unshift(n(t))}else void 0!==t&&e.push(n(t));return e}static _$Eu(t,e){const s=e.attribute;return!1===s?void 0:"string"==typeof s?s:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this))}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.()}removeController(t){this._$EO?.delete(t)}_$E_(){const t=new Map,e=this.constructor.elementProperties;for(const s of e.keys())this.hasOwnProperty(s)&&(t.set(s,this[s]),delete this[s]);t.size>0&&(this._$Ep=t)}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return((t,i)=>{if(s)t.adoptedStyleSheets=i.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const s of i){const i=document.createElement("style"),o=e.litNonce;void 0!==o&&i.setAttribute("nonce",o),i.textContent=s.cssText,t.appendChild(i)}})(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(t=>t.hostConnected?.())}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.())}attributeChangedCallback(t,e,s){this._$AK(t,s)}_$ET(t,e){const s=this.constructor.elementProperties.get(t),i=this.constructor._$Eu(t,s);if(void 0!==i&&!0===s.reflect){const o=(void 0!==s.converter?.toAttribute?s.converter:v).toAttribute(e,s.type);this._$Em=t,null==o?this.removeAttribute(i):this.setAttribute(i,o),this._$Em=null}}_$AK(t,e){const s=this.constructor,i=s._$Eh.get(t);if(void 0!==i&&this._$Em!==i){const t=s.getPropertyOptions(i),o="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:v;this._$Em=i;const r=o.fromAttribute(e,t.type);this[i]=r??this._$Ej?.get(i)??r,this._$Em=null}}requestUpdate(t,e,s,i=!1,o){if(void 0!==t){const r=this.constructor;if(!1===i&&(o=this[t]),s??=r.getPropertyOptions(t),!((s.hasChanged??_)(o,e)||s.useDefault&&s.reflect&&o===this._$Ej?.get(t)&&!this.hasAttribute(r._$Eu(t,s))))return;this.C(t,e,s)}!1===this.isUpdatePending&&(this._$ES=this._$EP())}C(t,e,{useDefault:s,reflect:i,wrapped:o},r){s&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,r??e??this[t]),!0!==o||void 0!==r)||(this._$AL.has(t)||(this.hasUpdated||s||(e=void 0),this._$AL.set(t,e)),!0===i&&this._$Em!==t&&(this._$Eq??=new Set).add(t))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,e]of this._$Ep)this[t]=e;this._$Ep=void 0}const t=this.constructor.elementProperties;if(t.size>0)for(const[e,s]of t){const{wrapped:t}=s,i=this[e];!0!==t||this._$AL.has(e)||void 0===i||this.C(e,void 0,s,i)}}let t=!1;const e=this._$AL;try{t=this.shouldUpdate(e),t?(this.willUpdate(e),this._$EO?.forEach(t=>t.hostUpdate?.()),this.update(e)):this._$EM()}catch(e){throw t=!1,this._$EM(),e}t&&this._$AE(e)}willUpdate(t){}_$AE(t){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return!0}update(t){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM()}updated(t){}firstUpdated(t){}};$.elementStyles=[],$.shadowRootOptions={mode:"open"},$[b("elementProperties")]=new Map,$[b("finalized")]=new Map,m?.({ReactiveElement:$}),(u.reactiveElementVersions??=[]).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce,t,i)=>{const{kind:s,metadata:o}=i;let n=globalThis.litPropertyMetadata.get(o);if(void 0===n&&globalThis.litPropertyMetadata.set(o,n=new Map),"setter"===s&&((e=Object.create(e)).wrapped=!0),n.set(i.name,e),"accessor"===s){const{name:s}=i;return{set(i){const o=t.get.call(this);t.set.call(this,i),this.requestUpdate(s,o,e,!0,i)},init(t){return void 0!==t&&this.C(s,void 0,e,t),t}}}if("setter"===s){const{name:s}=i;return function(i){const o=this[s];t.call(this,i),this.requestUpdate(s,o,e,!0,i)}}throw Error("Unsupported decorator location: "+s)};
+const y=globalThis,w=t=>t,A=y.trustedTypes,S=A?A.createPolicy("lit-html",{createHTML:t=>t}):void 0,k="$lit$",C=`lit$${Math.random().toFixed(9).slice(2)}$`,P="?"+C,E=`<${P}>`,T=document,D=()=>T.createComment(""),z=t=>null===t||"object"!=typeof t&&"function"!=typeof t,L=Array.isArray,M="[ \t\n\f\r]",O=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,H=/-->/g,j=/>/g,U=RegExp(`>|${M}(?:([^\\s"'>=/]+)(${M}*=${M}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),N=/'/g,R=/"/g,I=/^(?:script|style|textarea|title)$/i,B=(t=>(e,...s)=>({_$litType$:t,strings:e,values:s}))(1),F=Symbol.for("lit-noChange"),W=Symbol.for("lit-nothing"),q=new WeakMap,G=T.createTreeWalker(T,129);function V(t,e){if(!L(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==S?S.createHTML(e):e}const J=(t,e)=>{const s=t.length-1,i=[];let o,r=2===e?"<svg>":3===e?"<math>":"",n=O;for(let e=0;e<s;e++){const s=t[e];let a,c,l=-1,d=0;for(;d<s.length&&(n.lastIndex=d,c=n.exec(s),null!==c);)d=n.lastIndex,n===O?"!--"===c[1]?n=H:void 0!==c[1]?n=j:void 0!==c[2]?(I.test(c[2])&&(o=RegExp("</"+c[2],"g")),n=U):void 0!==c[3]&&(n=U):n===U?">"===c[0]?(n=o??O,l=-1):void 0===c[1]?l=-2:(l=n.lastIndex-c[2].length,a=c[1],n=void 0===c[3]?U:'"'===c[3]?R:N):n===R||n===N?n=U:n===H||n===j?n=O:(n=U,o=void 0);const h=n===U&&t[e+1].startsWith("/>")?" ":"";r+=n===O?s+E:l>=0?(i.push(a),s.slice(0,l)+k+s.slice(l)+C+h):s+C+(-2===l?e:h)}return[V(t,r+(t[s]||"<?>")+(2===e?"</svg>":3===e?"</math>":"")),i]};class K{constructor({strings:t,_$litType$:e},s){let i;this.parts=[];let o=0,r=0;const n=t.length-1,a=this.parts,[c,l]=J(t,e);if(this.el=K.createElement(c,s),G.currentNode=this.el.content,2===e||3===e){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes)}for(;null!==(i=G.nextNode())&&a.length<n;){if(1===i.nodeType){if(i.hasAttributes())for(const t of i.getAttributeNames())if(t.endsWith(k)){const e=l[r++],s=i.getAttribute(t).split(C),n=/([.?@])?(.*)/.exec(e);a.push({type:1,index:o,name:n[2],strings:s,ctor:"."===n[1]?tt:"?"===n[1]?et:"@"===n[1]?st:X}),i.removeAttribute(t)}else t.startsWith(C)&&(a.push({type:6,index:o}),i.removeAttribute(t));if(I.test(i.tagName)){const t=i.textContent.split(C),e=t.length-1;if(e>0){i.textContent=A?A.emptyScript:"";for(let s=0;s<e;s++)i.append(t[s],D()),G.nextNode(),a.push({type:2,index:++o});i.append(t[e],D())}}}else if(8===i.nodeType)if(i.data===P)a.push({type:2,index:o});else{let t=-1;for(;-1!==(t=i.data.indexOf(C,t+1));)a.push({type:7,index:o}),t+=C.length-1}o++}}static createElement(t,e){const s=T.createElement("template");return s.innerHTML=t,s}}function Y(t,e,s=t,i){if(e===F)return e;let o=void 0!==i?s._$Co?.[i]:s._$Cl;const r=z(e)?void 0:e._$litDirective$;return o?.constructor!==r&&(o?._$AO?.(!1),void 0===r?o=void 0:(o=new r(t),o._$AT(t,s,i)),void 0!==i?(s._$Co??=[])[i]=o:s._$Cl=o),void 0!==o&&(e=Y(t,o._$AS(t,e.values),o,i)),e}class Z{constructor(t,e){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=e}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:e},parts:s}=this._$AD,i=(t?.creationScope??T).importNode(e,!0);G.currentNode=i;let o=G.nextNode(),r=0,n=0,a=s[0];for(;void 0!==a;){if(r===a.index){let e;2===a.type?e=new Q(o,o.nextSibling,this,t):1===a.type?e=new a.ctor(o,a.name,a.strings,this,t):6===a.type&&(e=new it(o,this,t)),this._$AV.push(e),a=s[++n]}r!==a?.index&&(o=G.nextNode(),r++)}return G.currentNode=T,i}p(t){let e=0;for(const s of this._$AV)void 0!==s&&(void 0!==s.strings?(s._$AI(t,s,e),e+=s.strings.length-2):s._$AI(t[e])),e++}}class Q{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,e,s,i){this.type=2,this._$AH=W,this._$AN=void 0,this._$AA=t,this._$AB=e,this._$AM=s,this.options=i,this._$Cv=i?.isConnected??!0}get parentNode(){let t=this._$AA.parentNode;const e=this._$AM;return void 0!==e&&11===t?.nodeType&&(t=e.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,e=this){t=Y(this,t,e),z(t)?t===W||null==t||""===t?(this._$AH!==W&&this._$AR(),this._$AH=W):t!==this._$AH&&t!==F&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):(t=>L(t)||"function"==typeof t?.[Symbol.iterator])(t)?this.k(t):this._(t)}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t))}_(t){this._$AH!==W&&z(this._$AH)?this._$AA.nextSibling.data=t:this.T(T.createTextNode(t)),this._$AH=t}$(t){const{values:e,_$litType$:s}=t,i="number"==typeof s?this._$AC(t):(void 0===s.el&&(s.el=K.createElement(V(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===i)this._$AH.p(e);else{const t=new Z(i,this),s=t.u(this.options);t.p(e),this.T(s),this._$AH=t}}_$AC(t){let e=q.get(t.strings);return void 0===e&&q.set(t.strings,e=new K(t)),e}k(t){L(this._$AH)||(this._$AH=[],this._$AR());const e=this._$AH;let s,i=0;for(const o of t)i===e.length?e.push(s=new Q(this.O(D()),this.O(D()),this,this.options)):s=e[i],s._$AI(o),i++;i<e.length&&(this._$AR(s&&s._$AB.nextSibling,i),e.length=i)}_$AR(t=this._$AA.nextSibling,e){for(this._$AP?.(!1,!0,e);t!==this._$AB;){const e=w(t).nextSibling;w(t).remove(),t=e}}setConnected(t){void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t))}}class X{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,e,s,i,o){this.type=1,this._$AH=W,this._$AN=void 0,this.element=t,this.name=e,this._$AM=i,this.options=o,s.length>2||""!==s[0]||""!==s[1]?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=W}_$AI(t,e=this,s,i){const o=this.strings;let r=!1;if(void 0===o)t=Y(this,t,e,0),r=!z(t)||t!==this._$AH&&t!==F,r&&(this._$AH=t);else{const i=t;let n,a;for(t=o[0],n=0;n<o.length-1;n++)a=Y(this,i[s+n],e,n),a===F&&(a=this._$AH[n]),r||=!z(a)||a!==this._$AH[n],a===W?t=W:t!==W&&(t+=(a??"")+o[n+1]),this._$AH[n]=a}r&&!i&&this.j(t)}j(t){t===W?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"")}}class tt extends X{constructor(){super(...arguments),this.type=3}j(t){this.element[this.name]=t===W?void 0:t}}class et extends X{constructor(){super(...arguments),this.type=4}j(t){this.element.toggleAttribute(this.name,!!t&&t!==W)}}class st extends X{constructor(t,e,s,i,o){super(t,e,s,i,o),this.type=5}_$AI(t,e=this){if((t=Y(this,t,e,0)??W)===F)return;const s=this._$AH,i=t===W&&s!==W||t.capture!==s.capture||t.once!==s.once||t.passive!==s.passive,o=t!==W&&(s===W||i);i&&this.element.removeEventListener(this.name,this,s),o&&this.element.addEventListener(this.name,this,t),this._$AH=t}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t)}}class it{constructor(t,e,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=e,this.options=s}get _$AU(){return this._$AM._$AU}_$AI(t){Y(this,t)}}const ot=y.litHtmlPolyfillSupport;ot?.(K,Q),(y.litHtmlVersions??=[]).push("3.3.3");const rt=globalThis;
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */function de(e){return(t,i)=>"object"==typeof i?le(e,t,i):((e,t,i)=>{const s=t.hasOwnProperty(i);return t.constructor.createProperty(i,e),s?Object.getOwnPropertyDescriptor(t,i):void 0})(e,t,i)}
+ */class nt extends ${constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){const t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){const e=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=((t,e,s)=>{const i=s?.renderBefore??e;let o=i._$litPart$;if(void 0===o){const t=s?.renderBefore??null;i._$litPart$=o=new Q(e.insertBefore(D(),t),t,void 0,s??{})}return o._$AI(t),o})(e,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return F}}nt._$litElement$=!0,nt.finalized=!0,rt.litElementHydrateSupport?.({LitElement:nt});const at=rt.litElementPolyfillSupport;at?.({LitElement:nt}),(rt.litElementVersions??=[]).push("4.2.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */function he(e){return de({...e,state:!0,attribute:!1})}const pe=((e,...t)=>{const i=1===e.length?e[0]:t.reduce((t,i,s)=>t+(e=>{if(!0===e._$cssResult$)return e.cssText;if("number"==typeof e)return e;throw Error("Value passed to 'css' function must be a 'css' function result: "+e+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(i)+e[s+1],e[0]);return new n(i,e,s)})`
+ */
+const ct={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},lt=(t=ct,e,s)=>{const{kind:i,metadata:o}=s;let r=globalThis.litPropertyMetadata.get(o);if(void 0===r&&globalThis.litPropertyMetadata.set(o,r=new Map),"setter"===i&&((t=Object.create(t)).wrapped=!0),r.set(s.name,t),"accessor"===i){const{name:i}=s;return{set(s){const o=e.get.call(this);e.set.call(this,s),this.requestUpdate(i,o,t,!0,s)},init(e){return void 0!==e&&this.C(i,void 0,t,e),e}}}if("setter"===i){const{name:i}=s;return function(s){const o=this[i];e.call(this,s),this.requestUpdate(i,o,t,!0,s)}}throw Error("Unsupported decorator location: "+i)};
+/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */function dt(t){return(e,s)=>"object"==typeof s?lt(t,e,s):((t,e,s)=>{const i=e.hasOwnProperty(s);return e.constructor.createProperty(s,t),i?Object.getOwnPropertyDescriptor(e,s):void 0})(t,e,s)}
+/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */function ht(t){return dt({...t,state:!0,attribute:!1})}const pt=((t,...e)=>{const s=1===t.length?t[0]:e.reduce((e,s,i)=>e+(t=>{if(!0===t._$cssResult$)return t.cssText;if("number"==typeof t)return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(s)+t[i+1],t[0]);return new r(s,t,i)})`
   /* ──────────────────────────────────────────────────────────
      Default Token Layer (Standard Home Assistant)
      ────────────────────────────────────────────────────────── */
@@ -656,23 +656,23 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
     font-weight: 500;
     color: var(--sf-text-2);
   }
-`,ue={type:"superfan-card",name:"Indian BLDC Fan Card",description:"A premium custom Lovelace card for Indian BLDC ceiling fans (Atomberg, Superfan, Orient, Activa, Goldmedal).",preview:!0,domain:"fan",domains:["fan"],documentationURL:"https://github.com/selvakk2k/bldc-fan-card"};window.customCards=window.customCards||[];const fe=window.customCards.findIndex(e=>"superfan-card"===e.type||"custom:superfan-card"===e.type);fe>=0?window.customCards[fe]=ue:window.customCards.push(ue);const ge={Breeze:"Simulates natural gusting wind by modulating motor RPM smoothly",Nature:"Simulates outdoor ambient air currents",Sleep:"Gradually steps down fan speed overnight to prevent chills",Boost:"Operates BLDC motor at maximum RPM for rapid air turnover",Eco:"Optimizes motor duty cycle for ultra-low power consumption","Speed Adjust":"Fine-tune discrete speed levels from the remote control","1 Hr Timer":"Automatically turns off the fan after 1 hour","2 Hr Timer":"Automatically turns off the fan after 2 hours","4 Hr Timer":"Automatically turns off the fan after 4 hours","6 Hr Timer":"Automatically turns off the fan after 6 hours","8 Hr Timer":"Automatically turns off the fan after 8 hours"};let me=class extends re{constructor(){super(...arguments),this._expanded=!1,this._ghDropdown=null,this._handleWindowClick=e=>{const t=e.composedPath();this._ghDropdown&&!t.includes(this)&&(this._ghDropdown=null)},this._touchTimer=null,this._isLongPress=!1}connectedCallback(){super.connectedCallback(),window.addEventListener("click",this._handleWindowClick)}disconnectedCallback(){window.removeEventListener("click",this._handleWindowClick),super.disconnectedCallback()}static get styles(){return pe}static getConfigForm(){return{schema:[{name:"entity",required:!0,label:"Fan Entity",selector:{entity:{domain:"fan"}}},{name:"name",label:"Custom Title",selector:{text:{}}},{name:"theme",label:"Theme",selector:{select:{options:[{label:"Default HA Theme",value:"default"},{label:"Material You (Optimized for Material 3 Theme)",value:"material_you"}]}}},{name:"layout",label:"Card Layout",selector:{select:{options:[{label:"Default (Full)",value:"default"},{label:"Compact (Expandable)",value:"compact"}]}}},{name:"full_layout",label:"Full View Style",selector:{select:{options:[{label:"Classic",value:"default"},{label:"Google Home",value:"google_home"}]}}},{name:"",type:"expandable",title:"Theming & Colors",icon:"mdi:palette",schema:[{name:"accent_color",label:"Accent Color",selector:{ui_color:{}}},{name:"main_color",label:"Background Color",selector:{ui_color:{}}}]},{name:"",type:"expandable",title:"Companion Entities (Auto-Discovered if blank)",icon:"mdi:link-variant",schema:[{name:"control_source_sensor",label:"Control Source Sensor",selector:{entity:{domain:"sensor",integration:"superfan_ir"}}},{name:"ir_blaster_sensor",label:"IR Blaster Sensor",selector:{entity:{domain:["binary_sensor","infrared","remote"]}}}]}]}}static getStubConfig(e,t,i){let s="";if(t&&t.length&&(s=t.find(e=>e.startsWith("fan."))||""),!s&&i&&i.length&&(s=i.find(e=>e.startsWith("fan."))||""),!s&&e&&e.states){const t=Object.keys(e.states).filter(e=>e.startsWith("fan."));s=t.find(e=>e.includes("superfan")||e.includes("bldc"))||t[0]||""}return{type:"custom:superfan-card",entity:s}}_handleTouchStart(e){e&&(this._isLongPress=!1,this._touchTimer=setTimeout(()=>{this._isLongPress=!0,this._showToast(e)},500))}_handleTouchEnd(){this._touchTimer&&(clearTimeout(this._touchTimer),this._touchTimer=null)}setConfig(e){if(!e)throw new Error("Invalid configuration");this._config={...e}}updated(e){if(super.updated(e),e.has("_config")){const e=this._config?.theme||"default";this.getAttribute("theme")!==e&&this.setAttribute("theme",e),this._config?.accent_color?(this.style.setProperty("--appliance-accent",this._config.accent_color),this.style.setProperty("--sf-accent",this._config.accent_color)):(this.style.removeProperty("--appliance-accent"),this.style.removeProperty("--sf-accent")),this._config?.main_color?(this.style.setProperty("--appliance-bg",this._config.main_color),this.style.setProperty("--sf-bg",this._config.main_color)):(this.style.removeProperty("--appliance-bg"),this.style.removeProperty("--sf-bg"))}}getCardSize(){return"compact"!==this._config?.layout||this._expanded?4:2}_haptic(e="light"){window.dispatchEvent(new CustomEvent("haptic",{detail:e}))}_sourceIcon(e){const t=(e||"").toLowerCase();return t.includes("remote")?"mdi:remote":t.includes("switch")?"mdi:toggle-switch":t.includes("blaster")||t.includes("failover")||"ir"===t?"mdi:remote-desktop":t.includes("cloud")||"mqtt"===t?"mdi:cloud-check":"mdi:remote-desktop"}_showToast(e){this._haptic("warning"),this.dispatchEvent(new CustomEvent("hass-notification",{bubbles:!0,composed:!0,detail:{message:e}}))}_getEntityId(){if(this._config?.entity)return this._config.entity;if(this.hass?.states){const e=Object.keys(this.hass.states).filter(e=>e.startsWith("fan."));return e.find(e=>e.includes("superfan")||e.includes("bldc"))||e[0]||""}return""}_setSpeed(e){const t=this._getEntityId();t&&(this._haptic("selection"),this.hass.callService("fan","set_percentage",{entity_id:t,percentage:e}))}_toggle(){if(!this.hass||!this._config)return;const e=this._getEntityId();if(!e)return;this._haptic("medium");const t=this.hass.states[e];t&&("off"===t.state?this.hass.callService("fan","turn_on",{entity_id:e}):this.hass.callService("fan","turn_off",{entity_id:e}))}_setPreset(e){const t=this._getEntityId();t&&(this._haptic("light"),this.hass.callService("fan","set_preset_mode",{entity_id:t,preset_mode:e}))}_formatPresetName(e){return e?e.replace(/_/g," ").replace(/\b\w/g,e=>e.toUpperCase()):""}_formatPresetLabel(e,t="mode"){if(!e)return"";let i=e.replace(/_/g," ").replace(/\b\w/g,e=>e.toUpperCase());return"mode"===t?i=i.replace(/\s+Mode$/i,"").trim():"timer"===t&&(i=i.replace(/\s+Timer$/i,"").trim()),i}_getPresetIcon(e){const t=e.toLowerCase();return t.includes("breeze")?"mdi:weather-windy":t.includes("nature")?"mdi:nature":t.includes("smart")?"mdi:brain":t.includes("speed")?"mdi:swap-vertical":t.includes("eco")?"mdi:leaf":t.includes("wellness")?"mdi:heart-pulse":t.includes("ac")?"mdi:air-conditioner":t.includes("reverse")?"mdi:rotate-left":t.includes("sleep")?"mdi:bed-clock":t.includes("led")||t.includes("light")?"mdi:lightbulb-outline":t.includes("boost")?"mdi:rocket-launch-outline":t.includes("timer")||t.includes("hr")||t.includes("hour")?"mdi:timer-outline":"mdi:fan"}render(){if(!this._config||!this.hass)return null;const e=this._getEntityId(),t=e?this.hass.states[e]:void 0;if(!t)return B`
+`,ut={type:"superfan-card",name:"Indian BLDC Fan Card",description:"A premium custom Lovelace card for Indian BLDC ceiling fans (Atomberg, Superfan, Orient, Activa, Goldmedal).",preview:!0,domain:"fan",domains:["fan"],documentationURL:"https://github.com/selvakk2k/bldc-fan-card"};window.customCards=window.customCards||[];const ft=window.customCards.findIndex(t=>"superfan-card"===t.type||"custom:superfan-card"===t.type);ft>=0?window.customCards[ft]=ut:window.customCards.push(ut);const gt={Breeze:"Simulates natural gusting wind by modulating motor RPM smoothly",Nature:"Simulates outdoor ambient air currents",Sleep:"Gradually steps down fan speed overnight to prevent chills",Boost:"Operates BLDC motor at maximum RPM for rapid air turnover",Eco:"Optimizes motor duty cycle for ultra-low power consumption","Speed Adjust":"Fine-tune discrete speed levels from the remote control","1 Hr Timer":"Automatically turns off the fan after 1 hour","2 Hr Timer":"Automatically turns off the fan after 2 hours","4 Hr Timer":"Automatically turns off the fan after 4 hours","6 Hr Timer":"Automatically turns off the fan after 6 hours","8 Hr Timer":"Automatically turns off the fan after 8 hours"};let mt=class extends nt{constructor(){super(...arguments),this._expanded=!1,this._ghDropdown=null,this._handleWindowClick=t=>{const e=t.composedPath();this._ghDropdown&&!e.includes(this)&&(this._ghDropdown=null)},this._touchTimer=null,this._isLongPress=!1}connectedCallback(){super.connectedCallback(),window.addEventListener("click",this._handleWindowClick)}disconnectedCallback(){window.removeEventListener("click",this._handleWindowClick),super.disconnectedCallback()}static get styles(){return pt}static getConfigForm(){return{schema:[{name:"entity",required:!0,label:"Fan Entity",selector:{entity:{domain:"fan"}}},{name:"name",label:"Custom Title",selector:{text:{}}},{name:"theme",label:"Theme",selector:{select:{options:[{label:"Default HA Theme",value:"default"},{label:"Material You (Optimized for Material 3 Theme)",value:"material_you"}]}}},{name:"layout",label:"Card Layout",selector:{select:{options:[{label:"Default (Full)",value:"default"},{label:"Compact (Expandable)",value:"compact"}]}}},{name:"full_layout",label:"Full View Style",selector:{select:{options:[{label:"Classic",value:"default"},{label:"Google Home",value:"google_home"}]}}},{name:"",type:"expandable",title:"Theming & Colors",icon:"mdi:palette",schema:[{name:"accent_color",label:"Accent Color",selector:{ui_color:{}}},{name:"main_color",label:"Background Color",selector:{ui_color:{}}}]},{name:"",type:"expandable",title:"Companion Entities (Auto-Discovered if blank)",icon:"mdi:link-variant",schema:[{name:"control_source_sensor",label:"Control Source Sensor",selector:{entity:{domain:"sensor",integration:"superfan_ir"}}},{name:"ir_blaster_sensor",label:"IR Blaster Sensor",selector:{entity:{domain:["binary_sensor","infrared","remote"]}}}]}]}}static getStubConfig(t,e,s){let i="";if(e&&e.length&&(i=e.find(t=>t.startsWith("fan."))||""),!i&&s&&s.length&&(i=s.find(t=>t.startsWith("fan."))||""),!i&&t&&t.states){const e=Object.keys(t.states).filter(t=>t.startsWith("fan."));i=e.find(t=>t.includes("superfan")||t.includes("bldc"))||e[0]||""}return{type:"custom:superfan-card",entity:i}}_handleTouchStart(t){t&&(this._isLongPress=!1,this._touchTimer=setTimeout(()=>{this._isLongPress=!0,this._showToast(t)},500))}_handleTouchEnd(){this._touchTimer&&(clearTimeout(this._touchTimer),this._touchTimer=null)}setConfig(t){if(!t)throw new Error("Invalid configuration");this._config={...t}}updated(t){if(super.updated(t),t.has("_config")){const t=this._config?.theme||"default";this.getAttribute("theme")!==t&&this.setAttribute("theme",t),this._config?.accent_color?(this.style.setProperty("--appliance-accent",this._config.accent_color),this.style.setProperty("--sf-accent",this._config.accent_color)):(this.style.removeProperty("--appliance-accent"),this.style.removeProperty("--sf-accent")),this._config?.main_color?(this.style.setProperty("--appliance-bg",this._config.main_color),this.style.setProperty("--sf-bg",this._config.main_color)):(this.style.removeProperty("--appliance-bg"),this.style.removeProperty("--sf-bg"))}}getCardSize(){return"compact"!==this._config?.layout||this._expanded?4:2}_haptic(t="light"){window.dispatchEvent(new CustomEvent("haptic",{detail:t}))}_sourceIcon(t){const e=(t||"").toLowerCase();return e.includes("remote")?"mdi:remote":e.includes("switch")?"mdi:toggle-switch":e.includes("blaster")||e.includes("failover")||"ir"===e?"mdi:remote-desktop":e.includes("cloud")||"mqtt"===e?"mdi:cloud-check":"mdi:remote-desktop"}_showToast(t){this._haptic("warning"),this.dispatchEvent(new CustomEvent("hass-notification",{bubbles:!0,composed:!0,detail:{message:t}}))}_getEntityId(){if(this._config?.entity)return this._config.entity;if(this.hass?.states){const t=Object.keys(this.hass.states).filter(t=>t.startsWith("fan."));return t.find(t=>t.includes("superfan")||t.includes("bldc"))||t[0]||""}return""}_setSpeed(t){const e=this._getEntityId();e&&(this._haptic("selection"),this.hass.callService("fan","set_percentage",{entity_id:e,percentage:t}))}_toggle(){if(!this.hass||!this._config)return;const t=this._getEntityId();if(!t)return;this._haptic("medium");const e=this.hass.states[t];e&&("off"===e.state?this.hass.callService("fan","turn_on",{entity_id:t}):this.hass.callService("fan","turn_off",{entity_id:t}))}_setPreset(t){const e=this._getEntityId();e&&(this._haptic("light"),this.hass.callService("fan","set_preset_mode",{entity_id:e,preset_mode:t}))}_formatPresetName(t){return t?t.replace(/_/g," ").replace(/\b\w/g,t=>t.toUpperCase()):""}_formatPresetLabel(t,e="mode"){if(!t)return"";let s=t.replace(/_/g," ").replace(/\b\w/g,t=>t.toUpperCase());return"mode"===e?s=s.replace(/\s+Mode$/i,"").trim():"timer"===e&&(s=s.replace(/\s+Timer$/i,"").trim()),s}_getPresetIcon(t){const e=t.toLowerCase();return e.includes("breeze")?"mdi:weather-windy":e.includes("nature")?"mdi:nature":e.includes("smart")?"mdi:brain":e.includes("speed")?"mdi:swap-vertical":e.includes("eco")?"mdi:leaf":e.includes("wellness")?"mdi:heart-pulse":e.includes("ac")?"mdi:air-conditioner":e.includes("reverse")?"mdi:rotate-left":e.includes("sleep")?"mdi:bed-clock":e.includes("led")||e.includes("light")?"mdi:lightbulb-outline":e.includes("boost")?"mdi:rocket-launch-outline":e.includes("timer")||e.includes("hr")||e.includes("hour")?"mdi:timer-outline":"mdi:fan"}render(){if(!this._config||!this.hass)return null;const t=this._getEntityId(),e=t?this.hass.states[t]:void 0;if(!e)return B`
         <ha-card class="superfan-card">
           <div style="padding: 24px; text-align: center; color: var(--appliance-text-2, #8e8e93);">
             <ha-icon icon="mdi:fan" style="--mdc-icon-size: 40px; margin-bottom: 8px; opacity: 0.6;"></ha-icon>
             <div style="font-weight: 500; font-size: 15px; color: var(--appliance-text-1, var(--primary-text-color, inherit));">BLDC Fan Card</div>
             <div style="font-size: 13px; margin-top: 4px;">
-              ${e?B`Entity not found: <code>${e}</code>`:"Please select a BLDC fan entity in the card editor."}
+              ${t?B`Entity not found: <code>${t}</code>`:"Please select a BLDC fan entity in the card editor."}
             </div>
           </div>
         </ha-card>
-      `;const i=this._config.name||t.attributes.friendly_name||"Fan",s=e.replace(/^fan\./,""),o=this._config.control_source_sensor?this.hass.states[this._config.control_source_sensor]:this.hass.states[`sensor.${s}_last_controlled_via`]||Object.values(this.hass.states).find(e=>e.entity_id.startsWith("sensor.")&&e.entity_id.includes(s)&&e.entity_id.includes("last_controlled_via")),n=this._config.ir_blaster_sensor?this.hass.states[this._config.ir_blaster_sensor]:this.hass.states[`binary_sensor.${s}_ir_blaster_available`]||Object.values(this.hass.states).find(e=>e.entity_id.startsWith("binary_sensor.")&&e.entity_id.includes(s)&&e.entity_id.includes("ir_blaster_available")),r=!n||"on"===n.state,a="unavailable"!==t.state&&"unknown"!==t.state&&r,c="on"===t.state&&a,l=t.attributes.percentage||0,d=t.attributes.preset_mode,h=t.attributes.preset_modes||[],p=t.attributes.percentage_step||100,u=Math.round(100/p),f=o?o.state:null,g=h.filter(e=>!e.toLowerCase().includes("timer")&&!e.toLowerCase().includes("hr")&&!e.toLowerCase().includes("hour")),m=h.filter(e=>e.toLowerCase().includes("timer")||e.toLowerCase().includes("hr")||e.toLowerCase().includes("hour"));let b="";if(this._config.accent_color)if(Array.isArray(this._config.accent_color))b=`rgb(${this._config.accent_color.join(",")})`;else if("string"==typeof this._config.accent_color){const e=this._config.accent_color.toLowerCase();b="primary"===e?"var(--primary-color)":"accent"===e?"var(--accent-color)":/^[a-z-]+$/.test(e)?`var(--${e}-color, ${e})`:e}let v="";if(this._config.main_color)if(Array.isArray(this._config.main_color))v=`rgb(${this._config.main_color.join(",")})`;else if("string"==typeof this._config.main_color){const e=this._config.main_color.toLowerCase();v="primary"===e?"var(--primary-color)":"accent"===e?"var(--accent-color)":/^[a-z-]+$/.test(e)?`var(--${e}-color, ${e})`:e}const _=`${b?`--sf-accent: ${b}; `:""}${v?`--sf-bg: ${v}; `:""}`;return"compact"!==this._config.layout||this._expanded?"google_home"===this._config.full_layout?this._renderGoogleHomeFull(t,i,c,a,l,d,u,g,m,_,o,n):B`
+      `;const s=this._config.name||e.attributes.friendly_name||"Fan",i=t.replace(/^fan\./,""),o=this._config.control_source_sensor?this.hass.states[this._config.control_source_sensor]:this.hass.states[`sensor.${i}_last_controlled_via`]||Object.values(this.hass.states).find(t=>t.entity_id.startsWith("sensor.")&&t.entity_id.includes(i)&&t.entity_id.includes("last_controlled_via")),r=this._config.ir_blaster_sensor?this.hass.states[this._config.ir_blaster_sensor]:this.hass.states[`binary_sensor.${i}_ir_blaster_available`]||Object.values(this.hass.states).find(t=>t.entity_id.startsWith("binary_sensor.")&&t.entity_id.includes(i)&&t.entity_id.includes("ir_blaster_available")),n=!r||"on"===r.state,a="unavailable"!==e.state&&"unknown"!==e.state&&n,c="on"===e.state&&a,l=e.attributes.percentage||0,d=e.attributes.preset_mode,h=e.attributes.preset_modes||[],p=e.attributes.percentage_step||100,u=Math.round(100/p),f=o?o.state:null,g=h.filter(t=>!t.toLowerCase().includes("timer")&&!t.toLowerCase().includes("hr")&&!t.toLowerCase().includes("hour")),m=h.filter(t=>t.toLowerCase().includes("timer")||t.toLowerCase().includes("hr")||t.toLowerCase().includes("hour"));let b="";if(this._config.accent_color)if(Array.isArray(this._config.accent_color))b=`rgb(${this._config.accent_color.join(",")})`;else if("string"==typeof this._config.accent_color){const t=this._config.accent_color.toLowerCase();b="primary"===t?"var(--primary-color)":"accent"===t?"var(--accent-color)":/^[a-z-]+$/.test(t)?`var(--${t}-color, ${t})`:t}let v="";if(this._config.main_color)if(Array.isArray(this._config.main_color))v=`rgb(${this._config.main_color.join(",")})`;else if("string"==typeof this._config.main_color){const t=this._config.main_color.toLowerCase();v="primary"===t?"var(--primary-color)":"accent"===t?"var(--accent-color)":/^[a-z-]+$/.test(t)?`var(--${t}-color, ${t})`:t}const _=`${b?`--sf-accent: ${b}; `:""}${v?`--sf-bg: ${v}; `:""}`;return"compact"!==this._config.layout||this._expanded?"google_home"===this._config.full_layout?this._renderGoogleHomeFull(e,s,c,a,l,d,u,g,m,_,o,r):B`
       <ha-card style="${_}">
         <div class="header">
           <div class="header-left">
             <div class="title-row">
               <ha-icon class="header-icon" icon="mdi:fan"></ha-icon>
-              <div class="title">${i}</div>
+              <div class="title">${s}</div>
             </div>
             <div class="subtitle">Fan: ${c?d?this._formatPresetName(d):`${l}%`:a?"Off":"Offline"}</div>
           </div>
@@ -699,90 +699,16 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
         <div class="body-container">
           <!-- Left Column: Speed Selector -->
           <div class="vertical-selector">
-            ${5===u?B`
-              <button
-                class="speed-btn ${c&&l>80&&!d?"active":""} ${a?"":"disabled"}"
-                title="${a?"Speed 5 (100%)":"Device is offline"}"
-                @click=${()=>{a?this._setSpeed(100):this._showToast("Device is offline")}}
-              >
-                <ha-icon icon="mdi:fan"></ha-icon>
-                <span>5</span>
-              </button>
-              <button
-                class="speed-btn ${c&&l>60&&l<=80&&!d?"active":""} ${a?"":"disabled"}"
-                title="${a?"Speed 4 (80%)":"Device is offline"}"
-                @click=${()=>{a?this._setSpeed(80):this._showToast("Device is offline")}}
-              >
-                <ha-icon icon="mdi:fan"></ha-icon>
-                <span>4</span>
-              </button>
-              <button
-                class="speed-btn ${c&&l>40&&l<=60&&!d?"active":""} ${a?"":"disabled"}"
-                title="${a?"Speed 3 (60%)":"Device is offline"}"
-                @click=${()=>{a?this._setSpeed(60):this._showToast("Device is offline")}}
-              >
-                <ha-icon icon="mdi:fan"></ha-icon>
-                <span>3</span>
-              </button>
-              <button
-                class="speed-btn ${c&&l>20&&l<=40&&!d?"active":""} ${a?"":"disabled"}"
-                title="${a?"Speed 2 (40%)":"Device is offline"}"
-                @click=${()=>{a?this._setSpeed(40):this._showToast("Device is offline")}}
-              >
-                <ha-icon icon="mdi:fan"></ha-icon>
-                <span>2</span>
-              </button>
-              <button
-                class="speed-btn ${c&&l>0&&l<=20&&!d?"active":""} ${a?"":"disabled"}"
-                title="${a?"Speed 1 (20%)":"Device is offline"}"
-                @click=${()=>{a?this._setSpeed(20):this._showToast("Device is offline")}}
-              >
-                <ha-icon icon="mdi:fan"></ha-icon>
-                <span>1</span>
-              </button>
-            `:3===u?B`
-              <button
-                class="speed-btn ${c&&l>66&&!d?"active":""} ${a?"":"disabled"}"
-                title="${a?"High Speed (100%)":"Device is offline"}"
-                @click=${()=>{a?this._setSpeed(100):this._showToast("Device is offline")}}
-              >
-                <ha-icon icon="mdi:fan-speed-3"></ha-icon>
-                <span>High</span>
-              </button>
-              <button
-                class="speed-btn ${c&&l>33&&l<=66&&!d?"active":""} ${a?"":"disabled"}"
-                title="${a?"Medium Speed (66%)":"Device is offline"}"
-                @click=${()=>{a?this._setSpeed(66):this._showToast("Device is offline")}}
-              >
-                <ha-icon icon="mdi:fan-speed-2"></ha-icon>
-                <span>Medium</span>
-              </button>
-              <button
-                class="speed-btn ${c&&l>0&&l<=33&&!d?"active":""} ${a?"":"disabled"}"
-                title="${a?"Low Speed (33%)":"Device is offline"}"
-                @click=${()=>{a?this._setSpeed(33):this._showToast("Device is offline")}}
-              >
-                <ha-icon icon="mdi:fan-speed-1"></ha-icon>
-                <span>Low</span>
-              </button>
-            `:B`
-              <button
-                class="speed-btn ${c&&l>50&&!d?"active":""} ${a?"":"disabled"}"
-                title="${a?"High Speed":"Device is offline"}"
-                @click=${()=>{a?this._setSpeed(100):this._showToast("Device is offline")}}
-              >
-                <ha-icon icon="mdi:fan-speed-3"></ha-icon>
-                <span>High</span>
-              </button>
-              <button
-                class="speed-btn ${c&&l>0&&l<=50&&!d?"active":""} ${a?"":"disabled"}"
-                title="${a?"Low Speed":"Device is offline"}"
-                @click=${()=>{a?this._setSpeed(50):this._showToast("Device is offline")}}
-              >
-                <ha-icon icon="mdi:fan-speed-1"></ha-icon>
-                <span>Low</span>
-              </button>
-            `}
+            ${(()=>{const t=this._getSpeedSteps(u);return[...t].reverse().map((e,s)=>{const i=t.length-1-s,o=i>0?t[i-1].pct:0,r=c&&!d&&l>o&&(i===t.length-1||l<=e.pct),n=3===u?0===i?"mdi:fan-speed-1":1===i?"mdi:fan-speed-2":"mdi:fan-speed-3":"mdi:fan",h=3===u&&"Med"===e.label?"Medium":e.label,p=3===u?`${h} Speed (${e.pct}%)`:`Speed ${e.label} (${e.pct}%)`;return B`
+                  <button
+                    class="speed-btn ${r?"active":""} ${a?"":"disabled"}"
+                    title="${a?p:"Device is offline"}"
+                    @click=${()=>{a?this._setSpeed(e.pct):this._showToast("Device is offline")}}
+                  >
+                    <ha-icon icon="${n}"></ha-icon>
+                    <span>${h}</span>
+                  </button>
+                `})})()}
           </div>
 
           <!-- Right Column: Presets -->
@@ -790,17 +716,17 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
             ${g.length>0?B`
               <div class="section-label">Modes</div>
               <div class="pill-grid">
-                ${g.map(e=>{const t=this._formatPresetLabel(e,"mode"),i=e.toLowerCase().includes("speed adjust"),s=Boolean(d&&"none"!==d&&!d.toLowerCase().includes("speed adjust")),o=ge[t]||ge[e]||"";let n=t;o&&(n+=` — ${o}`),a?c?i&&s&&(n="Deactivate current preset to adjust speed"):n="Turn on fan to activate preset":n="Device is offline";const r=o||n;return B`
+                ${g.map(t=>{const e=this._formatPresetLabel(t,"mode"),s=t.toLowerCase().includes("speed adjust"),i=Boolean(d&&"none"!==d&&!d.toLowerCase().includes("speed adjust")),o=gt[e]||gt[t]||"";let r=e;o&&(r+=` — ${o}`),a?c?s&&i&&(r="Deactivate current preset to adjust speed"):r="Turn on fan to activate preset":r="Device is offline";const n=o||r;return B`
                     <button
-                      class="pill-btn ${d===e&&c?"active":""} ${!a||!c||i&&s?"disabled":""}"
-                      title="${n}"
-                      @touchstart=${()=>this._handleTouchStart(r)}
+                      class="pill-btn ${d===t&&c?"active":""} ${!a||!c||s&&i?"disabled":""}"
+                      title="${r}"
+                      @touchstart=${()=>this._handleTouchStart(n)}
                       @touchend=${()=>this._handleTouchEnd()}
                       @touchcancel=${()=>this._handleTouchEnd()}
-                      @click=${t=>{if(this._isLongPress)return this._isLongPress=!1,t.preventDefault(),void t.stopPropagation();a?c?i&&s?this._showToast("Deactivate current preset to adjust speed"):this._setPreset(e):this._showToast("Turn on fan to activate preset"):this._showToast("Device is offline")}}
+                      @click=${e=>{if(this._isLongPress)return this._isLongPress=!1,e.preventDefault(),void e.stopPropagation();a?c?s&&i?this._showToast("Deactivate current preset to adjust speed"):this._setPreset(t):this._showToast("Turn on fan to activate preset"):this._showToast("Device is offline")}}
                     >
-                      <ha-icon icon="${this._getPresetIcon(e)}"></ha-icon>
-                      <span>${t}</span>
+                      <ha-icon icon="${this._getPresetIcon(t)}"></ha-icon>
+                      <span>${e}</span>
                     </button>
                   `})}
               </div>
@@ -809,17 +735,17 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
             ${m.length>0?B`
               <div class="section-label" style="margin-top: 4px;">Timers</div>
               <div class="pill-grid">
-                ${m.map(e=>{const t=this._formatPresetLabel(e,"timer"),i=ge[e]||ge[t]||`Automatically turns off after ${t}`;let s=t;i&&(s+=` — ${i}`),a?c||(s="Turn on fan to set timer"):s="Device is offline";const o=i||s;return B`
+                ${m.map(t=>{const e=this._formatPresetLabel(t,"timer"),s=gt[t]||gt[e]||`Automatically turns off after ${e}`;let i=e;s&&(i+=` — ${s}`),a?c||(i="Turn on fan to set timer"):i="Device is offline";const o=s||i;return B`
                     <button
-                      class="pill-btn ${d===e&&c?"active":""} ${a&&c?"":"disabled"}"
-                      title="${s}"
+                      class="pill-btn ${d===t&&c?"active":""} ${a&&c?"":"disabled"}"
+                      title="${i}"
                       @touchstart=${()=>this._handleTouchStart(o)}
                       @touchend=${()=>this._handleTouchEnd()}
                       @touchcancel=${()=>this._handleTouchEnd()}
-                      @click=${t=>{if(this._isLongPress)return this._isLongPress=!1,t.preventDefault(),void t.stopPropagation();a?c?this._setPreset(e):this._showToast("Turn on fan to set timer"):this._showToast("Device is offline")}}
+                      @click=${e=>{if(this._isLongPress)return this._isLongPress=!1,e.preventDefault(),void e.stopPropagation();a?c?this._setPreset(t):this._showToast("Turn on fan to set timer"):this._showToast("Device is offline")}}
                     >
                       <ha-icon icon="mdi:timer-outline"></ha-icon>
-                      <span>${t}</span>
+                      <span>${e}</span>
                     </button>
                   `})}
               </div>
@@ -832,41 +758,45 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
         </div>
 
         <!-- Telemetry & Connection Footer -->
-        <div class="footer-telemetry-row">
-          <div class="connection-status-pill">
-            <div class="status-dot ${r?"online":""}"></div>
-            <span>IR Blaster</span>
+        ${r||f?B`
+          <div class="footer-telemetry-row">
+            ${r?B`
+              <div class="connection-status-pill">
+                <div class="status-dot ${n?"online":""}"></div>
+                <span>IR Blaster</span>
+              </div>
+            `:""}
+            ${f?B`
+              <div class="connection-status-pill">
+                <ha-icon icon="${"IR Remote"===f?"mdi:remote":"Mains Switch"===f?"mdi:toggle-switch":"mdi:remote-desktop"}" style="--mdc-icon-size: 14px;"></ha-icon>
+                <span>Last controlled by: ${f}</span>
+              </div>
+            `:""}
           </div>
-          ${f?B`
-            <div class="connection-status-pill">
-              <ha-icon icon="${"IR Remote"===f?"mdi:remote":"Mains Switch"===f?"mdi:toggle-switch":"mdi:remote-desktop"}" style="--mdc-icon-size: 14px;"></ha-icon>
-              <span>Last controlled by: ${f}</span>
-            </div>
-          `:""}
-        </div>
+        `:""}
       </ha-card>
-    `:this._renderCompact(t,i,c,a,l,d,u,_)}_renderGoogleHomeFull(e,t,i,s,o,n,r,a,c,l,d,h){const p=i?n?this._formatPresetName(n):`${o}%`:s?"Off":"Offline";let u=[];if(3===r)u=[{label:"Low",pct:33},{label:"Med",pct:66},{label:"High",pct:100}];else if(5===r)u=[{label:"1",pct:20},{label:"2",pct:40},{label:"3",pct:60},{label:"4",pct:80},{label:"5",pct:100}];else if(6===r)u=[{label:"1",pct:17},{label:"2",pct:33},{label:"3",pct:50},{label:"4",pct:67},{label:"5",pct:83},{label:"6",pct:100}];else{const e=r>0?r:3,t=100/e;for(let i=1;i<=e;i++)u.push({label:`${i}`,pct:Math.round(i*t)})}const f=i?u.findIndex((e,t)=>Math.abs(e.pct-o)<=10||t===u.length-1&&o>=e.pct-10):-1,g=f>=0?u[f].label:`${o}%`,m=c.find(e=>n===e),b=n&&!m?n:null,v=h?"on"===h.state:s,_=d?d.state:null;return B`
+    `:this._renderCompact(e,s,c,a,l,d,u,_)}_getSpeedSteps(t){if(3===t)return[{label:"Low",pct:33},{label:"Med",pct:66},{label:"High",pct:100}];if(5===t)return[{label:"1",pct:20},{label:"2",pct:40},{label:"3",pct:60},{label:"4",pct:80},{label:"5",pct:100}];if(6===t)return[{label:"1",pct:17},{label:"2",pct:33},{label:"3",pct:50},{label:"4",pct:67},{label:"5",pct:83},{label:"6",pct:100}];if(t>10)return[{label:"20%",pct:20},{label:"40%",pct:40},{label:"60%",pct:60},{label:"80%",pct:80},{label:"100%",pct:100}];const e=t>0?t:3,s=100/e,i=[];for(let t=1;t<=e;t++)i.push({label:`${t}`,pct:Math.floor(t*s)});return i}_renderGoogleHomeFull(t,e,s,i,o,r,n,a,c,l,d,h){const p=s?r?this._formatPresetName(r):`${o}%`:i?"Off":"Offline",u=this._getSpeedSteps(n);let f=-1;s&&u.length>0&&o>0&&(f=u.reduce((t,e,s)=>{const i=Math.abs(u[t].pct-o);return Math.abs(e.pct-o)<i?s:t},0));const g=f>=0?u[f].label:`${o}%`,m=c.find(t=>r===t),b=r&&!m?r:null,v=h?"on"===h.state:i,_=d?d.state:null;return B`
       <ha-card style="${l}" class="gh-full-card" @click=${()=>this._ghDropdown=null}>
         <!-- Header -->
         <div class="gh-header">
           <div class="gh-header-left">
             <ha-icon class="gh-icon" icon="mdi:fan"></ha-icon>
-            <div class="gh-title">${t}</div>
+            <div class="gh-title">${e}</div>
           </div>
           <div style="display: flex; gap: 8px;">
             ${"compact"===this._config.layout?B`
                   <button
                     class="gh-power-btn"
                     title="Collapse card"
-                    @click=${e=>{e.stopPropagation(),this._expanded=!1}}
+                    @click=${t=>{t.stopPropagation(),this._expanded=!1}}
                   >
                     <ha-icon icon="mdi:chevron-up"></ha-icon>
                   </button>
                 `:""}
             <button
-              class="gh-power-btn ${i?"on":""} ${s?"":"disabled"}"
-              title="${s?"Toggle Power":"Device is offline"}"
-              @click=${e=>{e.stopPropagation(),s?this._toggle():this._showToast("Device is offline")}}
+              class="gh-power-btn ${s?"on":""} ${i?"":"disabled"}"
+              title="${i?"Toggle Power":"Device is offline"}"
+              @click=${t=>{t.stopPropagation(),i?this._toggle():this._showToast("Device is offline")}}
             >
               <ha-icon icon="mdi:power"></ha-icon>
             </button>
@@ -881,22 +811,22 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
           >
             ${p}
           </div>
-          <div class="gh-subtitle-large">${n?"Active Preset":"Fan Speed"}</div>
+          <div class="gh-subtitle-large">${r?"Active Preset":"Fan Speed"}</div>
         </div>
 
         <!-- Google Home Dual Stepper Action Row -->
         <div class="gh-action-row">
           <button
-            class="gh-circular-btn ${i&&s?"":"disabled"}"
-            title="${s?i?f<=0?"Turn fan off":"Decrease speed":"Turn on the fan to decrease speed":"Device is offline"}"
-            @click=${e=>{e.stopPropagation(),s?i?f<=0?this._toggle():this._setSpeed(u[f-1].pct):this._showToast("Turn on the fan to decrease speed"):this._showToast("Device is offline")}}
+            class="gh-circular-btn ${s&&i?"":"disabled"}"
+            title="${i?s?f<=0?"Turn fan off":"Decrease speed":"Turn on the fan to decrease speed":"Device is offline"}"
+            @click=${t=>{t.stopPropagation(),i?s?f<=0?this._toggle():this._setSpeed(u[f-1].pct):this._showToast("Turn on the fan to decrease speed"):this._showToast("Device is offline")}}
           >
             <ha-icon icon="mdi:minus"></ha-icon>
           </button>
           <button
-            class="gh-circular-btn ${!s||i&&f>=u.length-1?"disabled":""}"
-            title="${s?i?f>=u.length-1?"Maximum speed reached":"Increase speed":"Turn on fan at low speed":"Device is offline"}"
-            @click=${e=>{e.stopPropagation(),s?i?f>=u.length-1?this._showToast("Maximum speed reached"):this._setSpeed(u[f+1].pct):this._setSpeed(u[0].pct):this._showToast("Device is offline")}}
+            class="gh-circular-btn ${!i||s&&f>=u.length-1?"disabled":""}"
+            title="${i?s?f>=u.length-1?"Maximum speed reached":"Increase speed":"Turn on fan at low speed":"Device is offline"}"
+            @click=${t=>{t.stopPropagation(),i?s?f>=u.length-1?this._showToast("Maximum speed reached"):this._setSpeed(u[f+1].pct):this._setSpeed(u[0].pct):this._showToast("Device is offline")}}
           >
             <ha-icon icon="mdi:plus"></ha-icon>
           </button>
@@ -907,21 +837,21 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
           <!-- Speed Dropdown -->
           <div class="gh-select-wrapper ${"speed"===this._ghDropdown?"active":""}">
             <button
-              class="gh-custom-select ${s?"":"disabled"}"
-              title="${s?"Select Speed":"Device is offline"}"
-              @click=${e=>{e.stopPropagation(),s?(this._haptic("selection"),this._ghDropdown="speed"===this._ghDropdown?null:"speed"):this._showToast("Device is offline")}}
+              class="gh-custom-select ${i?"":"disabled"}"
+              title="${i?"Select Speed":"Device is offline"}"
+              @click=${t=>{t.stopPropagation(),i?(this._haptic("selection"),this._ghDropdown="speed"===this._ghDropdown?null:"speed"):this._showToast("Device is offline")}}
             >
-              <span>Speed: ${i?g:"Off"}</span>
+              <span>Speed: ${s?g:"Off"}</span>
               <ha-icon icon="mdi:chevron-down"></ha-icon>
             </button>
             ${"speed"===this._ghDropdown?B`
               <div class="gh-dropdown-menu">
-                ${u.map((e,t)=>B`
+                ${u.map((t,e)=>B`
                   <button
-                    class="gh-dropdown-item ${i&&f===t?"active":""}"
-                    @click=${t=>{t.stopPropagation(),this._ghDropdown=null,this._setSpeed(e.pct)}}
+                    class="gh-dropdown-item ${s&&f===e?"active":""}"
+                    @click=${e=>{e.stopPropagation(),this._ghDropdown=null,this._setSpeed(t.pct)}}
                   >
-                    Speed ${e.label} (${e.pct}%)
+                    Speed ${t.label} (${t.pct}%)
                   </button>
                 `)}
               </div>
@@ -932,9 +862,9 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
           ${a.length>0?B`
             <div class="gh-select-wrapper ${"preset"===this._ghDropdown?"active":""}">
               <button
-                class="gh-custom-select ${s?"":"disabled"}"
-                title="${s?"Select Preset Mode":"Device is offline"}"
-                @click=${e=>{e.stopPropagation(),s?(this._haptic("selection"),this._ghDropdown="preset"===this._ghDropdown?null:"preset"):this._showToast("Device is offline")}}
+                class="gh-custom-select ${i?"":"disabled"}"
+                title="${i?"Select Preset Mode":"Device is offline"}"
+                @click=${t=>{t.stopPropagation(),i?(this._haptic("selection"),this._ghDropdown="preset"===this._ghDropdown?null:"preset"):this._showToast("Device is offline")}}
               >
                 <span>Preset: ${b?this._formatPresetName(b):"None"}</span>
                 <ha-icon icon="mdi:chevron-down"></ha-icon>
@@ -943,16 +873,16 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
                 <div class="gh-dropdown-menu">
                   <button
                     class="gh-dropdown-item ${b?"":"active"}"
-                    @click=${e=>{e.stopPropagation(),this._ghDropdown=null,this._setSpeed(o||u[0].pct)}}
+                    @click=${t=>{t.stopPropagation(),this._ghDropdown=null,this._setSpeed(o||u[0].pct)}}
                   >
                     None
                   </button>
-                  ${a.map(e=>B`
+                  ${a.map(t=>B`
                     <button
-                      class="gh-dropdown-item ${n===e?"active":""}"
-                      @click=${t=>{t.stopPropagation(),this._ghDropdown=null,this._setPreset(e)}}
+                      class="gh-dropdown-item ${r===t?"active":""}"
+                      @click=${e=>{e.stopPropagation(),this._ghDropdown=null,this._setPreset(t)}}
                     >
-                      ${this._formatPresetName(e)}
+                      ${this._formatPresetName(t)}
                     </button>
                   `)}
                 </div>
@@ -964,9 +894,9 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
           ${c.length>0?B`
             <div class="gh-select-wrapper ${"timer"===this._ghDropdown?"active":""}">
               <button
-                class="gh-custom-select ${s?"":"disabled"}"
-                title="${s?"Select Timer":"Device is offline"}"
-                @click=${e=>{e.stopPropagation(),s?(this._haptic("selection"),this._ghDropdown="timer"===this._ghDropdown?null:"timer"):this._showToast("Device is offline")}}
+                class="gh-custom-select ${i?"":"disabled"}"
+                title="${i?"Select Timer":"Device is offline"}"
+                @click=${t=>{t.stopPropagation(),i?(this._haptic("selection"),this._ghDropdown="timer"===this._ghDropdown?null:"timer"):this._showToast("Device is offline")}}
               >
                 <span>Timer: ${m?this._formatPresetName(m):"None"}</span>
                 <ha-icon icon="mdi:chevron-down"></ha-icon>
@@ -975,16 +905,16 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
                 <div class="gh-dropdown-menu">
                   <button
                     class="gh-dropdown-item ${m?"":"active"}"
-                    @click=${e=>{e.stopPropagation(),this._ghDropdown=null,this._setSpeed(o||u[0].pct)}}
+                    @click=${t=>{t.stopPropagation(),this._ghDropdown=null,this._setSpeed(o||u[0].pct)}}
                   >
                     None (Off)
                   </button>
-                  ${c.map(e=>B`
+                  ${c.map(t=>B`
                     <button
-                      class="gh-dropdown-item ${n===e?"active":""}"
-                      @click=${t=>{t.stopPropagation(),this._ghDropdown=null,this._setPreset(e)}}
+                      class="gh-dropdown-item ${r===t?"active":""}"
+                      @click=${e=>{e.stopPropagation(),this._ghDropdown=null,this._setPreset(t)}}
                     >
-                      ${this._formatPresetName(e)}
+                      ${this._formatPresetName(t)}
                     </button>
                   `)}
                 </div>
@@ -994,16 +924,16 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
         </div>
 
         <!-- Auxiliary Action Chips (LED Light if present) -->
-        ${a.filter(e=>e.toLowerCase().includes("light")||e.toLowerCase().includes("led")).length>0?B`
+        ${a.filter(t=>t.toLowerCase().includes("light")||t.toLowerCase().includes("led")).length>0?B`
               <div class="gh-extra-chips">
-                ${a.filter(e=>e.toLowerCase().includes("light")||e.toLowerCase().includes("led")).map(e=>B`
+                ${a.filter(t=>t.toLowerCase().includes("light")||t.toLowerCase().includes("led")).map(t=>B`
                       <button
-                        class="gh-chip ${n===e&&i?"active":""} ${s?"":"disabled"}"
-                        title="${s?e:"Device is offline"}"
-                        @click=${t=>{t.stopPropagation(),s?this._setPreset(e):this._showToast("Device is offline")}}
+                        class="gh-chip ${r===t&&s?"active":""} ${i?"":"disabled"}"
+                        title="${i?t:"Device is offline"}"
+                        @click=${e=>{e.stopPropagation(),i?this._setPreset(t):this._showToast("Device is offline")}}
                       >
                         <ha-icon icon="mdi:lightbulb-outline"></ha-icon>
-                        <span>${this._formatPresetName(e)}</span>
+                        <span>${this._formatPresetName(t)}</span>
                       </button>
                     `)}
               </div>
@@ -1026,7 +956,7 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
               `:""}
         </div>
       </ha-card>
-    `}_renderCompact(e,t,i,s,o,n,r,a){const c=i?n?this._formatPresetName(n):`${o}%`:s?"Off":"Offline",l="google_home"===this._config.full_layout;return B`
+    `}_renderCompact(t,e,s,i,o,r,n,a){const c=s?r?this._formatPresetName(r):`${o}%`:i?"Off":"Offline",l="google_home"===this._config.full_layout;return B`
       <ha-card
         style="${a}"
         class="compact-card ${l?"google-home":"classic"}"
@@ -1035,13 +965,13 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
       >
         <div class="compact-header">
           <button
-            class="compact-icon-btn ${i?"on":""} ${s?"":"disabled"}"
-            title="${s?"Toggle Power":"Device is offline"}"
-            @click=${e=>{e.stopPropagation(),s?this._toggle():this._showToast("Device is offline")}}
+            class="compact-icon-btn ${s?"on":""} ${i?"":"disabled"}"
+            title="${i?"Toggle Power":"Device is offline"}"
+            @click=${t=>{t.stopPropagation(),i?this._toggle():this._showToast("Device is offline")}}
           >
             <ha-icon icon="mdi:power"></ha-icon>
           </button>
-          <div class="compact-title">${t}</div>
+          <div class="compact-title">${e}</div>
           <ha-icon class="compact-chevron" icon="mdi:chevron-right"></ha-icon>
         </div>
 
@@ -1056,20 +986,20 @@ const ce={attribute:!0,type:String,converter:v,reflect:!1,hasChanged:_},le=(e=ce
 
         <div class="compact-footer">
           <button
-            class="compact-action-btn ${i&&s?"":"disabled"}"
-            title="${s?i?o<=1?"Turn fan off":"Decrease Speed":"Turn on the fan to adjust speed":"Device is offline"}"
-            @click=${e=>{e.stopPropagation(),s?i?o<=1?this._toggle():this._cycleSpeed(o,r,-1):this._showToast("Turn on the fan to adjust speed"):this._showToast("Device is offline")}}
+            class="compact-action-btn ${s&&i?"":"disabled"}"
+            title="${i?s?o<=1?"Turn fan off":"Decrease Speed":"Turn on the fan to adjust speed":"Device is offline"}"
+            @click=${t=>{t.stopPropagation(),i?s?o<=1?this._toggle():this._cycleSpeed(o,n,-1):this._showToast("Turn on the fan to adjust speed"):this._showToast("Device is offline")}}
           >
             <ha-icon icon="mdi:minus"></ha-icon>
           </button>
           <div class="compact-subtitle">Speed</div>
           <button
-            class="compact-action-btn ${!s||i&&o>=100?"disabled":""}"
-            title="${s?i?o>=100?"Maximum speed reached":"Increase Speed":"Turn on fan at low speed":"Device is offline"}"
-            @click=${e=>{e.stopPropagation(),s?i?o>=100?this._showToast("Maximum speed reached"):this._cycleSpeed(o,r,1):this._setSpeed(o>0?o:3===r?33:6===r?17:20):this._showToast("Device is offline")}}
+            class="compact-action-btn ${!i||s&&o>=100?"disabled":""}"
+            title="${i?s?o>=100?"Maximum speed reached":"Increase Speed":"Turn on fan at low speed":"Device is offline"}"
+            @click=${t=>{t.stopPropagation(),i?s?o>=100?this._showToast("Maximum speed reached"):this._cycleSpeed(o,n,1):this._setSpeed(o>0?o:3===n?33:6===n?17:20):this._showToast("Device is offline")}}
           >
             <ha-icon icon="mdi:plus"></ha-icon>
           </button>
         </div>
       </ha-card>
-    `}_cycleSpeed(e,t,i){if(this._haptic("light"),3===t){const t=[0,33,66,100];let s=t.findIndex(t=>Math.abs(t-e)<=2);-1===s&&(s=0);let o=s+i;return o>3&&(o=3),o<0&&(o=0),void this._setSpeed(t[o])}if(5===t){const t=[0,20,40,60,80,100];let s=t.findIndex(t=>Math.abs(t-e)<=2);-1===s&&(s=0);let o=s+i;return o>5&&(o=5),o<0&&(o=0),void this._setSpeed(t[o])}if(6===t){const t=[0,17,33,50,67,83,100];let s=t.findIndex(t=>Math.abs(t-e)<=2);-1===s&&(s=0);let o=s+i;return o>6&&(o=6),o<0&&(o=0),void this._setSpeed(t[o])}let s=e+100/t*i;s>100&&(s=100),s<0&&(s=0),this._setSpeed(Math.round(s))}};e([de({attribute:!1})],me.prototype,"hass",void 0),e([he()],me.prototype,"_config",void 0),e([he()],me.prototype,"_expanded",void 0),e([he()],me.prototype,"_ghDropdown",void 0),me=e([(e=>(t,i)=>{void 0!==i?i.addInitializer(()=>{customElements.define(e,t)}):customElements.define(e,t)})("superfan-card")],me);export{me as SuperfanCard};
+    `}_cycleSpeed(t,e,s){if(this._haptic("light"),3===e){const e=[0,33,66,100];let i=e.findIndex(e=>Math.abs(e-t)<=2);-1===i&&(i=0);let o=i+s;return o>3&&(o=3),o<0&&(o=0),void this._setSpeed(e[o])}if(5===e){const e=[0,20,40,60,80,100];let i=e.findIndex(e=>Math.abs(e-t)<=2);-1===i&&(i=0);let o=i+s;return o>5&&(o=5),o<0&&(o=0),void this._setSpeed(e[o])}if(6===e){const e=[0,17,33,50,67,83,100];let i=e.findIndex(e=>Math.abs(e-t)<=2);-1===i&&(i=0);let o=i+s;return o>6&&(o=6),o<0&&(o=0),void this._setSpeed(e[o])}let i=t+100/e*s;i>100&&(i=100),i<0&&(i=0),this._setSpeed(Math.round(i))}};t([dt({attribute:!1})],mt.prototype,"hass",void 0),t([ht()],mt.prototype,"_config",void 0),t([ht()],mt.prototype,"_expanded",void 0),t([ht()],mt.prototype,"_ghDropdown",void 0),mt=t([(t=>(e,s)=>{void 0!==s?s.addInitializer(()=>{customElements.define(t,e)}):customElements.define(t,e)})("superfan-card")],mt);export{mt as SuperfanCard};

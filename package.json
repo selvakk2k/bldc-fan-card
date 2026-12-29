@@ -1,6 +1,6 @@
 {
   "name": "superfan-card",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Lovelace card for Superfan and Indian BLDC ceiling fans, IR integration.",
   "type": "module",
   "main": "dist/superfan-card.js",
